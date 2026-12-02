@@ -73,6 +73,18 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
+- filename: openspec/changes/add-contract-matrix/specs/docs-site/spec.md
+  checksum: 343ca4efabe7f895d007bb12a7fab92eabad84db352bd932aebd0a4cff86070f
+- filename: openspec/changes/add-contract-matrix/specs/docs-sources/spec.md
+  checksum: 812423730c1b08c03ec1c92bda7d7b8ae50c026ede9d42efdc2b9fb6473566b3
+- filename: openspec/changes/add-contract-matrix/proposal.md
+  checksum: a4acc41c2608fd24b772cbaa5750a8be4d322249fdf5b1593331047e4b12f02d
+- filename: openspec/changes/add-contract-matrix/specs/docs-deployment/spec.md
+  checksum: 994b473026fa54e95ce324e40a43edb25318a0d58f3b7e4b15a9c181107ea24f
+- filename: openspec/changes/add-contract-matrix/tasks.md
+  checksum: 4aa0e40cdef17a6c4426ff87b198687558e9a226ab535b549642bc971137ff15
+- filename: openspec/changes/add-contract-matrix/design.md
+  checksum: ac8f635fb99ad8a6125f8b9a905723fae9d07fcd2da765a6ee23eab1b72cd61b
 - filename: openspec/config.yaml
   checksum: bdc92a7b6b5394bcb5d8f7a37c7ff60fc44bbc90e264c99cc185bf436ace169d
 - filename: openspec/specs/coverage-gate/spec.md
