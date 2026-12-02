@@ -252,13 +252,161 @@ RSpec.describe 'GreeterDocs::Adapters::ErbHtmlPublisher' do
     end
   end
 
-  context 'with placeholders', requirement: 'contracts-and-slo-pages-are-placeholders',
-                               scenario: 'placeholder-pages-say-not-yet-available' do
-    it 'publishes contracts.html and slo.html saying not yet available' do
+  context 'with the SLO placeholder', requirement: 'the-slo-page-is-a-placeholder',
+                                      scenario: 'the-slo-page-says-not-yet-available' do
+    it 'publishes slo.html saying not yet available' do
       publish(model(repos: []))
 
-      expect(page('contracts.html')).to include('not yet available')
       expect(page('slo.html')).to include('not yet available')
+    end
+  end
+
+  # ---- Contracts page (add-contract-matrix) ----
+
+  # The page's content, without the shared layout (nav, footer).
+  def contracts_content
+    page('contracts.html')[%r{<main>(.*)</main>}m, 1] || raise('no <main> in contracts.html')
+  end
+
+  def matrix_table(html)
+    html[%r{<table>.*?</table>}m]
+  end
+
+  # Header labels, in order, and each body row as [data-status, [cell texts]].
+  def matrix_headers(html)
+    matrix_table(html).scan(%r{<th>(.*?)</th>}m).flatten.map(&:strip)
+  end
+
+  def matrix_rows(html)
+    matrix_table(html).scan(%r{<tr data-status="([^"]*)">(.*?)</tr>}m).map do |status, cells|
+      [status, cells.scan(%r{<td>(.*?)</td>}m).flatten.map(&:strip)]
+    end
+  end
+
+  def column(html, label)
+    matrix_headers(html).index(label) || raise("no #{label} column in #{matrix_headers(html).inspect}")
+  end
+
+  def publish_contracts(contracts)
+    publish(model(repos: [], contracts: contracts))
+  end
+
+  context 'with the contract matrix', requirement: 'the-contracts-page-shows-the-contract-matrix' do
+    context 'with the captured matrix', scenario: 'the-contracts-page-renders-the-captured-matrix' do
+      it 'has one row per matrix row with versions, environments, result and verified-at time' do
+        publish_contracts(contracts_from(SpecHelpers::CAPTURED_MATRIX))
+        html = contracts_content
+        rows = matrix_rows(html)
+        first = rows.first.last
+
+        expect(matrix_headers(html)).to eq(['Consumer', 'Consumer version', 'Consumer environments',
+                                            'Provider version', 'Provider environments', 'Result', 'Verified at'])
+        expect(rows.size).to eq(4)
+        expect(rows.first.first).to eq('passed')
+        expect(first[column(html, 'Consumer')]).to eq('greeter-acceptance')
+        expect(first[column(html, 'Consumer version')]).to eq('c177381c6af2a84b0f69abba0cfa9db3d7dc7f38')
+        expect(first[column(html, 'Consumer environments')]).to include('stage', 'prod')
+        expect(first[column(html, 'Provider version')]).to eq('a72479115e0aba05ba6070fadeb164889e32be18')
+        expect(first[column(html, 'Provider environments')]).to include('stage', 'prod')
+        expect(first[column(html, 'Verified at')]).to eq('2026-12-01T15:17:35Z')
+        expect(rows.last(2).map(&:first)).to eq(%w[failed failed])
+      end
+    end
+
+    context 'with not verified rows', scenario: 'a-not-verified-row-has-no-verified-at-time' do
+      it 'shows not verified, an empty provider version for the first row and no verified-at time' do
+        publish_contracts(contracts_from('matrix-not-verified.json'))
+        html = contracts_content
+        rows = matrix_rows(html)
+
+        expect(rows.map(&:first)).to eq(%w[not-verified not-verified])
+        rows.each { |(_status, cells)| expect(cells[column(html, 'Result')]).to eq('not verified') }
+        expect(rows.first.last[column(html, 'Provider version')]).to eq('')
+        expect(rows.map { |(_status, cells)| cells[column(html, 'Verified at')] }).to eq(['', ''])
+      end
+    end
+
+    context 'with an empty matrix', scenario: 'an-empty-matrix-says-no-verifications-are-recorded' do
+      it 'says no contract verifications are recorded and has no table' do
+        publish_contracts(contracts_from('matrix-empty.json'))
+
+        expect(contracts_content).to include('no contract verifications recorded')
+        expect(contracts_content).not_to include('<table')
+      end
+    end
+  end
+
+  context 'when contract status is unavailable',
+          requirement: 'the-contracts-page-says-when-contract-status-is-unavailable',
+          scenario: 'a-pull-request-without-a-token-renders-not-fetched' do
+    it 'says contract status unavailable (not fetched) and has no table' do
+      publish_contracts(contract_matrix(state: :not_fetched))
+
+      expect(contracts_content).to include('contract status unavailable (not fetched)')
+      expect(contracts_content).not_to include('<table')
+    end
+  end
+
+  context 'with the broker link', requirement: 'the-contracts-page-links-only-to-the-configured-broker' do
+    context 'with the captured matrix', scenario: 'only-the-base-url-is-linked' do
+      it 'links the base URL and shows no other broker URL' do
+        publish_contracts(contracts_from(SpecHelpers::CAPTURED_MATRIX))
+        html = page('contracts.html')
+
+        expect(html).to include(%(href="#{SpecHelpers::BROKER_URL}"))
+        expect(html.scan(%r{https?://[^"'<>\s]*pactflow\.io[^"'<>\s]*}).uniq).to eq([SpecHelpers::BROKER_URL])
+      end
+    end
+
+    context 'with script text in broker values', scenario: 'a-script-in-a-broker-value-is-escaped' do
+      it 'escapes it' do
+        publish_contracts(contracts_from('matrix-script.json'))
+        html = page('contracts.html')
+
+        expect(html).not_to include(SpecHelpers::SCRIPT)
+        expect(html).to include(SpecHelpers::ESCAPED_SCRIPT)
+      end
+    end
+  end
+
+  context 'with broker values in markup', requirement: 'broker-values-render-only-as-text' do
+    context 'with the script matrix', scenario: 'broker-values-appear-only-as-element-text' do
+      it 'puts no broker value in an attribute and uses only the fixed data-status values' do
+        publish_contracts(contracts_from('matrix-script.json'))
+        html = contracts_content
+        attribute_values = html.scan(/\s[a-z-]+="([^"]*)"/).flatten
+
+        expect(attribute_values.grep(/script|alert/i)).to be_empty
+        expect(html.scan(/data-status="([^"]*)"/).flatten).to all(match(/\A(?:passed|failed|not-verified)\z/))
+        expect(matrix_rows(html).first.last).to include(SpecHelpers::ESCAPED_SCRIPT)
+      end
+    end
+
+    context 'with the captured matrix', scenario: 'broker-link-has-noopener-noreferrer' do
+      it 'marks the broker link noopener noreferrer' do
+        publish_contracts(contracts_from(SpecHelpers::CAPTURED_MATRIX))
+        links = contracts_content.scan(/<a\b[^>]*>/).select { |tag| tag.include?(%(href="#{SpecHelpers::BROKER_URL}")) }
+
+        expect(links.size).to eq(1)
+        expect(links.first).to include('rel="noopener noreferrer"')
+      end
+    end
+  end
+
+  describe 'Contracts page rules (add-contract-matrix design D9, SC4)' do
+    it 'shows no broker link when the recorded broker URL is not https' do
+      publish_contracts(contract_matrix(rows: [contract_row], broker_url: 'javascript:alert(1)'))
+
+      expect(contracts_content).not_to include('javascript:')
+      expect(contracts_content).not_to match(/<a\b/)
+    end
+
+    it 'gives the matrix table, its rows and cells no attribute other than data-status' do
+      publish_contracts(contracts_from(SpecHelpers::CAPTURED_MATRIX))
+      table = matrix_table(contracts_content)
+
+      expect(table.scan(/<(?:table|thead|tbody|tr|th|td)\b([^>]*)>/).flatten.map(&:strip).reject(&:empty?))
+        .to all(match(/\Adata-status="(?:passed|failed|not-verified)"\z/))
     end
   end
 

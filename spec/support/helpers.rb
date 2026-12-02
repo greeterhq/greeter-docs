@@ -159,8 +159,9 @@ module SpecHelpers
   end
 
   # deployed_traces is passed only when given, so models without prod smoke
-  # traces are built exactly as before.
-  def model(repos:, traces: [], ledgers: [], api: nil, adrs: [], diagrams: [], deployed_traces: [])
+  # traces are built exactly as before. contracts defaults to a "not fetched"
+  # contract matrix (add-contract-matrix design D7).
+  def model(repos:, traces: [], ledgers: [], api: nil, adrs: [], diagrams: [], deployed_traces: [], contracts: nil)
     deployed = deployed_traces.empty? ? {} : { deployed_traces: deployed_traces.to_h { |t| [t.repo, t] } }
     domain::DocsModel.new(
       repos: repos,
@@ -168,8 +169,59 @@ module SpecHelpers
       traces: traces.to_h { |t| [t.repo, t] },
       ledgers: ledgers.to_h { |l| [l.environment, l] },
       api: api, adrs: adrs, diagrams: diagrams,
-      contracts: :not_yet_available, slos: :not_yet_available,
+      contracts: contracts || contract_matrix(state: :not_fetched), slos: :not_yet_available,
       built_at: Time.utc(2026, 11, 21, 12, 0, 0)
     )
+  end
+
+  # ---- contract matrix (add-contract-matrix) ----
+
+  BROKER_URL = 'https://greeterhq.pactflow.io'
+  CONTRACT_FETCH_SCHEMA = 'greeterhq.contract-fetch.v1'
+  CAPTURED_MATRIX = 'matrix-greeter-http-main.json'
+  MATRIX_QUERY = 'q[][pacticipant]=greeter-acceptance&q[][pacticipant]=greeter-http&q[][branch]=main' \
+                 '&latestby=cvp&limit=100'
+
+  def contract_matrix(state: :recorded, rows: [], broker_url: BROKER_URL)
+    domain::ContractMatrix.new(state: state, broker_url: broker_url, rows: rows)
+  end
+
+  def contract_row(consumer_version: 'c' * 40, provider_version: 'a' * 40, verification: :passed,
+                   verified_at: Time.utc(2026, 12, 1, 15, 17, 35), consumer_environments: [],
+                   provider_environments: [])
+    domain::ContractMatrix::Row.new(consumer: 'greeter-acceptance', consumer_version: consumer_version,
+                                    consumer_environments: consumer_environments,
+                                    provider_version: provider_version, provider_environments: provider_environments,
+                                    verification: verification, verified_at: verified_at)
+  end
+
+  # Writes what bin/fetch-sources leaves in <root>/tmp/contracts/: fetch.json
+  # (record merged over a "fetched" record) and, when matrix is given,
+  # matrix.json (a fixture name under spec/fixtures/contracts/, or raw text).
+  def write_contract_files(root, matrix: CAPTURED_MATRIX, record: {})
+    dir = File.join(root, 'tmp', 'contracts')
+    FileUtils.rm_rf(dir)
+    unless record.nil?
+      write_json(File.join(dir, 'fetch.json'),
+                 { 'schema' => CONTRACT_FETCH_SCHEMA, 'state' => 'fetched', 'reason' => nil,
+                   'broker_url' => BROKER_URL }.merge(record))
+    end
+    return dir unless matrix
+
+    body = matrix.end_with?('.json') ? read_fixture('contracts', matrix) : matrix
+    write_file(File.join(dir, 'matrix.json'), body)
+    dir
+  end
+
+  def contract_source(root)
+    GreeterDocs::Adapters::PactBrokerContractSource.new(workspace_root: root)
+  end
+
+  # The contract matrix read from a fixture through the real source.
+  def contracts_from(matrix, record: {})
+    Dir.mktmpdir('greeter-docs-contracts') do |root|
+      write_contract_files(root, matrix: matrix, record: record)
+      contract_source(root).contracts
+    end
   end
 end

@@ -1,35 +1,15 @@
 # frozen_string_literal: true
 
+require_relative 'support/expected_scenarios'
+
 # Checks greeter-docs' own tagging rule against the loaded suite: every
-# `#### Scenario:` in this repo's main specs and in-flight changes has exactly
-# one example tagged with its requirement and scenario slugs, and no example is
-# tagged with a slug that is not a heading.
+# scenario in this repo's main specs, with each in-flight change applied, has
+# exactly one example tagged with its requirement and scenario slugs, and no
+# example is tagged with a pair that is not expected.
 RSpec.describe 'greeter-docs scenario coverage' do
-  def slug(text)
-    text.downcase.gsub(/[^a-z0-9]+/, '-').gsub(/\A-+|-+\z/, '')
-  end
-
-  def spec_files
-    Dir[File.join(SpecHelpers::ROOT, 'openspec', 'specs', '**', 'spec.md')] +
-      Dir[File.join(SpecHelpers::ROOT, 'openspec', 'changes', '*', 'specs', '**', 'spec.md')]
-      .reject { |path| path.include?('/changes/archive/') }
-  end
-
-  # [requirement-slug, scenario-slug] pairs from the headings, outside code fences.
+  # [requirement-slug, scenario-slug] pairs (see SpecHelpers::ExpectedScenarios).
   def heading_pairs
-    spec_files.flat_map do |path|
-      current = nil
-      fenced = false
-      File.readlines(path).filter_map do |line|
-        fenced = !fenced if line.start_with?('```')
-        next if fenced
-
-        requirement_heading = line[/\A### Requirement: (.+)$/, 1]
-        scenario_heading = line[/\A#### Scenario: (.+)$/, 1]
-        current = slug(requirement_heading) if requirement_heading
-        [current, slug(scenario_heading)] if scenario_heading
-      end
-    end.uniq
+    SpecHelpers::ExpectedScenarios.pairs(SpecHelpers::ROOT)
   end
 
   def tagged_pairs
@@ -41,6 +21,69 @@ RSpec.describe 'greeter-docs scenario coverage' do
   def full_run?
     loaded = RSpec.configuration.files_to_run.map { |path| File.expand_path(path) }
     Dir[File.join(SpecHelpers::ROOT, 'spec', '**', '*_spec.rb')].all? { |path| loaded.include?(path) }
+  end
+
+  context 'with an in-flight change', requirement: 'greeter-docs-records-its-own-trace',
+                                      scenario: 'a-requirement-an-in-flight-change-removes-is-not-counted' do
+    it 'applies ADDED, MODIFIED and REMOVED requirements to the main specs' do
+      Dir.mktmpdir('greeter-docs-openspec') do |root|
+        write_file(File.join(root, 'openspec', 'specs', 'cap', 'spec.md'), <<~MD)
+          # cap Specification
+
+          ## Requirements
+
+          ### Requirement: Kept
+          Text.
+
+          #### Scenario: Kept old
+          - **WHEN** a
+          - **THEN** b
+
+          ### Requirement: Dropped
+          Text.
+
+          #### Scenario: Dropped one
+          - **WHEN** a
+          - **THEN** b
+        MD
+        write_file(File.join(root, 'openspec', 'changes', 'some-change', 'specs', 'cap', 'spec.md'), <<~MD)
+          # cap delta
+
+          ## ADDED Requirements
+
+          ### Requirement: New
+          Text.
+
+          #### Scenario: New one
+          - **WHEN** a
+          - **THEN** b
+
+          ## MODIFIED Requirements
+
+          ### Requirement: Kept
+          Text.
+
+          #### Scenario: Kept new
+          - **WHEN** a
+          - **THEN** b
+
+          ```
+          #### Scenario: Fenced is not a heading
+          ```
+
+          ## REMOVED Requirements
+
+          ### Requirement: Dropped
+          **Reason**: Gone.
+          **Migration**: None.
+        MD
+        write_file(File.join(root, 'openspec', 'changes', 'archive', '2026-01-01-old', 'specs', 'cap', 'spec.md'),
+                   "## ADDED Requirements\n\n### Requirement: Archived\n\n#### Scenario: Archived one\n")
+
+        expect(SpecHelpers::ExpectedScenarios.pairs(root))
+          .to contain_exactly(%w[kept kept-new], %w[new new-one])
+      end
+    end
   end
 
   context 'when the whole suite is loaded', requirement: 'greeter-docs-records-its-own-trace',

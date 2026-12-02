@@ -54,10 +54,30 @@ RSpec.describe '.github/workflows/docs.yml' do
         'permission-contents' => 'read',
         'permission-actions' => 'read'
       )
-      expect(fetch_step['env']).to eq('GH_TOKEN' => "${{ steps.#{token_step.fetch('id')}.outputs.token }}")
-      expect(steps.reject { |step| step.equal?(fetch_step) }.map { |step| step['env'].to_h.keys }.flatten)
-        .not_to include('GH_TOKEN')
+      fetch_env_keys = %w[GH_TOKEN PACT_BROKER_BASE_URL PACT_BROKER_READ_TOKEN]
+      expect(fetch_step['env'].keys).to match_array(fetch_env_keys)
+      expect(fetch_step['env']['GH_TOKEN']).to eq("${{ steps.#{token_step.fetch('id')}.outputs.token }}")
+      expect(steps.reject { |step| step.equal?(fetch_step) }.flat_map { |step| step['env'].to_h.keys } &
+             fetch_env_keys).to be_empty
       expect(steps.filter_map { |step| step['run'] }).to all(satisfy { |run| !run.include?('${{') })
+    end
+  end
+
+  context 'with the broker settings', requirement: 'only-the-fetch-step-receives-the-broker-settings',
+                                      scenario: 'the-broker-token-and-url-reach-only-the-fetch-step' do
+    it 'sets the broker secret and variable on the fetch step and nowhere else' do
+      fetch_step = step_running('bin/fetch-sources')
+      names = %w[PACT_BROKER_READ_TOKEN PACT_BROKER_BASE_URL]
+      elsewhere = steps.reject { |step| step.equal?(fetch_step) } +
+                  workflow.fetch('jobs').except('build').values +
+                  [workflow.fetch('env', {}), build.except('steps')]
+
+      expect(fetch_step['env']).to include('PACT_BROKER_READ_TOKEN' => '${{ secrets.PACT_BROKER_READ_TOKEN }}',
+                                           'PACT_BROKER_BASE_URL' => '${{ vars.PACT_BROKER_BASE_URL }}')
+      elsewhere.each do |part|
+        names.each { |name| expect(JSON.generate(part)).not_to include(name) }
+      end
+      expect(fetch_step['run'].to_s).not_to include('PACT_BROKER')
     end
   end
 

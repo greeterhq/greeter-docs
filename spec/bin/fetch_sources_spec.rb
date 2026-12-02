@@ -308,4 +308,28 @@ RSpec.describe 'GreeterDocs::FetchSources' do
       expect(File.executable?(File.join(SpecHelpers::ROOT, 'bin', 'fetch-sources'))).to be(true)
     end
   end
+
+  describe 'child process environment (add-contract-matrix design SC3)' do
+    it 'runs every gh command with the broker token and base URL unset' do
+      calls = []
+      success = instance_double(Process::Status, success?: true)
+      allow(Open3).to receive(:capture3) do |*args, **_options|
+        calls << args
+        stdout = if args.include?('list') then '[]'
+                 elsif args.include?('api') then '{"workflow_runs":[]}'
+                 else ''
+                 end
+        [stdout, '', success]
+      end
+
+      GreeterDocs::FetchSources.new(root: root, out: out, err: err,
+                                    env: { 'PACT_BROKER_READ_TOKEN' => 'pb-secret-123',
+                                           'PACT_BROKER_BASE_URL' => SpecHelpers::BROKER_URL }).call
+
+      gh_calls = calls.select { |args| args.include?('gh') }
+      expect(gh_calls).not_to be_empty
+      expect(gh_calls.map(&:first))
+        .to all(eq('PACT_BROKER_READ_TOKEN' => nil, 'PACT_BROKER_BASE_URL' => nil))
+    end
+  end
 end
