@@ -51,11 +51,7 @@ stop the job before the upload.
 - **THEN** `ruby/setup-ruby` has `ruby-version` `"3.3"`, and the `build` steps run `bin/fetch-sources`, `bundle exec rspec` with `--format RepoTraceFormatter` and `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json` in `env`, `bin/build-docs`, lychee with `--offline` on `_site`, and `actions/upload-pages-artifact` with path `_site`, in that order, with no `continue-on-error` and no `if:` on any of them
 
 ### Requirement: greeter-docs records its own trace
-greeter-docs SHALL use the RSpec formatter and trace document copied from
-greeter-cli, with `repo` `greeter-docs`. Run in the build job, it SHALL write
-`tmp/traces/greeter-docs/repo-trace.json` (schema `greeterhq.repo-trace.v1`)
-with one result per example tagged with both `requirement` and `scenario`. Each
-result SHALL hold only the requirement, scenario, status, source and location.
+greeter-docs SHALL use the RSpec formatter and trace document copied from greeter-cli, with `repo` `greeter-docs`. Run in the build job, it SHALL write `tmp/traces/greeter-docs/repo-trace.json` (schema `greeterhq.repo-trace.v1`) with one result per example tagged with both `requirement` and `scenario`. Each result SHALL hold only the requirement, scenario, status, source and location. Expected scenarios are the main specs with each in-flight change applied.
 
 #### Scenario: The suite writes a v1 trace for greeter-docs
 - **WHEN** a fixture suite with one passing and one skipped tagged example runs with the formatter and `REPO_TRACE_PATH` set
@@ -63,7 +59,11 @@ result SHALL hold only the requirement, scenario, status, source and location.
 
 #### Scenario: Every greeter-docs scenario has exactly one tagged example
 - **WHEN** the full suite runs with the formatter
-- **THEN** for every `#### Scenario:` heading in greeter-docs' specs, the trace has exactly one result with that requirement slug and scenario slug, and no result names a slug that is not a heading
+- **THEN** for every `#### Scenario:` heading in greeter-docs' main specs with each in-flight change applied, the trace has exactly one result with that requirement slug and scenario slug, and no result names a slug that is not such a heading
+
+#### Scenario: A requirement an in-flight change removes is not counted
+- **WHEN** a temporary openspec tree has a main spec with requirements `Kept` and `Dropped`, and a change whose delta lists `Dropped` under `## REMOVED Requirements`, adds `New` with one scenario under `## ADDED Requirements`, and gives `Kept` a new scenario list under `## MODIFIED Requirements`
+- **THEN** the expected scenarios are `Kept`'s scenarios from the delta and `New`'s scenario, and none of `Dropped`'s
 
 ### Requirement: The deploy job publishes to GitHub Pages except for pull requests
 The `deploy` job SHALL need `build`, run only when
@@ -85,7 +85,7 @@ For each of greeter-core, greeter-cli, greeter-http and greeter-acceptance,
 SHALL download into `tmp/traces/<repo>/` the `repo-trace` artifact of that
 repo's latest successful `main` run of `ci.yml` triggered by `push` or
 `schedule`. A repo with no such run gets no trace. It SHALL not fetch
-greeter-docs or write outside those directories.
+greeter-docs or write outside those directories and `tmp/contracts/`.
 
 #### Scenario: Fetch issues the expected commands
 - **WHEN** `bin/fetch-sources` runs with a stubbed command runner where every repo has a successful run
@@ -164,3 +164,10 @@ naming the run ID. The trace's own value is not echoed.
 #### Scenario: A sha mismatch fails the fetch and leaves no trace
 - **WHEN** the downloaded `repo-trace-smoke-prod.json` has `sha` `aaaa…` (40 hex) and the run's `head_sha` is `bbbb…`
 - **THEN** the fetch exits non-zero, its error output names the run ID, and `tmp/traces/greeter-http/prod-smoke/` does not exist afterwards
+
+### Requirement: Only the fetch step receives the broker settings
+The "Fetch sources" step of the `build` job SHALL set `PACT_BROKER_READ_TOKEN` from `secrets.PACT_BROKER_READ_TOKEN` and `PACT_BROKER_BASE_URL` from `vars.PACT_BROKER_BASE_URL` in `env`. No other step or job SHALL reference either name.
+
+#### Scenario: The broker token and URL reach only the fetch step
+- **WHEN** `.github/workflows/docs.yml` is parsed
+- **THEN** the step running `bin/fetch-sources` has `env.PACT_BROKER_READ_TOKEN` `${{ secrets.PACT_BROKER_READ_TOKEN }}` and `env.PACT_BROKER_BASE_URL` `${{ vars.PACT_BROKER_BASE_URL }}`, and no other step, job or top-level `env` mentions `PACT_BROKER_READ_TOKEN` or `PACT_BROKER_BASE_URL`

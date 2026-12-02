@@ -73,28 +73,28 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
-- filename: openspec/changes/add-contract-matrix/specs/docs-site/spec.md
-  checksum: 343ca4efabe7f895d007bb12a7fab92eabad84db352bd932aebd0a4cff86070f
-- filename: openspec/changes/add-contract-matrix/specs/docs-sources/spec.md
-  checksum: 812423730c1b08c03ec1c92bda7d7b8ae50c026ede9d42efdc2b9fb6473566b3
-- filename: openspec/changes/add-contract-matrix/proposal.md
-  checksum: a4acc41c2608fd24b772cbaa5750a8be4d322249fdf5b1593331047e4b12f02d
-- filename: openspec/changes/add-contract-matrix/specs/docs-deployment/spec.md
-  checksum: 457a2a943e8891ad610270d24824a3e35237cd19bc705e473428032b52f250bb
-- filename: openspec/changes/add-contract-matrix/tasks.md
-  checksum: 7bb17a1f62c7539bf690ab09cc1f34b1ffdecd8fc6ea0998c0616f116c8e32ae
-- filename: openspec/changes/add-contract-matrix/design.md
-  checksum: ac8f635fb99ad8a6125f8b9a905723fae9d07fcd2da765a6ee23eab1b72cd61b
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md
+  checksum: 8ff0c084a1b6ab38e92b3002709e308a1f9772619ac3c2d4701451f1ab60e3c9
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-sources/spec.md
+  checksum: 4e45f0e65113f66a312a1412ab82b6b459bd4ba7f3ef0733dacce2888578cd6f
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/proposal.md
+  checksum: 9b538f4b4204450227d797f0501c1b7be1d02ba5a841cf43dcfb6190849ef409
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-deployment/spec.md
+  checksum: c8784021da221001e916733046d1e8afe3e21332702c60fd373b93b4a2ee8bc8
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/tasks.md
+  checksum: ba0f2b768d7b7f7b2b3a6b9a8cb2f8b07758c03a10a3b2c32f1ac60cb4da03bc
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/design.md
+  checksum: 85943c4bedcf3be2a0bd952a2dfeb257b87fa6c2550c3b0ebf1a0d1ab476a1d8
 - filename: openspec/config.yaml
   checksum: bdc92a7b6b5394bcb5d8f7a37c7ff60fc44bbc90e264c99cc185bf436ace169d
 - filename: openspec/specs/coverage-gate/spec.md
   checksum: 253651c09c784148d506bc1d5e3910a2fad08b3ff4b80684f61ba9af893a6245
 - filename: openspec/specs/docs-site/spec.md
-  checksum: b35a5c8399a540e09bf08d19b69ff789dbed873f904ac7b704e8c701ef90a1fc
+  checksum: faa4873677d44d5e118111552f82d630e85e13761ef73f5662bcaa1fdb61a591
 - filename: openspec/specs/docs-sources/spec.md
-  checksum: b35a99085c13a6d0098534c78f1e0ea371eb844a9dc18a6b51ca2eb6da4159c7
+  checksum: b64892b6d610d80391b047c9fb91ee5b95c047f5431ea76495083372e144d941
 - filename: openspec/specs/docs-deployment/spec.md
-  checksum: 4d8f173f4f77fe4f34917dab4fea79fc9688d95115ee93cac65d15e760d53954
+  checksum: 04400b7d3219211bf9551a04e608a417219ff71d44db028d0088f21f18173b73
 - filename: spec/adapters/artifact_trace_source_spec.rb
   checksum: 227a635c8f72c2a700d7185f71e1bb86c053699c570e55c6906f5466b4e7bb79
 - filename: spec/adapters/erb_html_publisher_spec.rb

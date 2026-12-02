@@ -53,10 +53,10 @@
 ## 7. Verify and docs
 
 - [x] 7.1 Run `bundle exec rubocop` and `bundle exec rspec --format progress --format RepoTraceFormatter` with `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json`; verify both pass and the coverage-of-self example finds exactly one tagged example per scenario
-- [ ] 7.2 Run `bin/fetch-sources` with `GH_TOKEN`, `PACT_BROKER_BASE_URL` and `PACT_BROKER_READ_TOKEN` set; verify it exits zero and writes `tmp/contracts/fetch.json` (`state` `fetched`) and `tmp/contracts/matrix.json`
-- [ ] 7.3 Run `bin/build-docs`; verify it exits zero and `_site/contracts.html` shows the live matrix with a link to the broker base URL
+- [x] 7.2 Run `bin/fetch-sources` with `GH_TOKEN`, `PACT_BROKER_BASE_URL` and `PACT_BROKER_READ_TOKEN` set; verify it exits zero and writes `tmp/contracts/fetch.json` (`state` `fetched`) and `tmp/contracts/matrix.json`. Evidence: run by the maintainer with the broker token, 2026-12-02 15:35, live fetch exit 0 and `tmp/contracts/matrix.json` written; with a bad token the broker returned HTTP 401 and the fetch exited 1. Re-run 2026-12-02 21:47 exit 0, `fetch.json` `state` `fetched`
+- [x] 7.3 Run `bin/build-docs`; verify it exits zero and `_site/contracts.html` shows the live matrix with a link to the broker base URL. Evidence: run by the maintainer 2026-12-02 15:35 and again 21:48, exit 0; `_site/contracts.html` (21:48:48) has 4 matrix rows and links `https://greeterhq.pactflow.io` with `rel="noopener noreferrer"`
 - [ ] 7.4 Run `GITHUB_EVENT_NAME=pull_request bin/fetch-sources` without the broker token, then `bin/build-docs`; verify `_site/contracts.html` says "contract status unavailable (not fetched)"
-- [ ] 7.5 Run `lychee --offline --no-progress _site`; verify it exits zero
+- [x] 7.5 Run `lychee --offline --no-progress _site`; verify it exits zero. Evidence: run locally 2026-12-02 on the `_site/` built at 21:48:48 (7.3's build), exit 0: 157 links, 147 OK, 0 errors, 10 excluded (external links, which `--offline` excludes)
 - [x] 7.6 Update the README's list of sources and required repo settings (`PACT_BROKER_BASE_URL` variable, `PACT_BROKER_READ_TOKEN` secret); verify the README names both
 - [x] 7.7 Run `openspec validate add-contract-matrix --strict`; verify it passes
 
