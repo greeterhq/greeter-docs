@@ -114,6 +114,13 @@ where it is; `ContractFetch.default_fetcher` returns a new instance with the
 same timeouts and cap. Redirects are still returned as their status, so a 302
 reaches the "other non-200" row of D2.
 
+Added during apply: `HttpFetcher.new(body_statuses: [200])` reads the body
+only for the listed statuses and returns nil otherwise, so a non-200 body is
+never even read off the socket (D3). `ContractFetch.default_fetcher` uses it;
+the ledger source keeps the default (`nil`, read every body). The request and
+its failure mapping live in `GreeterDocs::BrokerRequest`, and the URL rule
+shared by the fetch and the build (SC1) in `GreeterDocs::BrokerUrl`.
+
 ### D5. Token redaction
 
 `ContractFetch` passes every message it prints or raises through the same
@@ -182,7 +189,10 @@ fixture-refresh change if one is seen.
 
 ### D9. Page
 
-New `templates/contracts.erb`; `placeholder.erb` stays for `slo.html`. The
+New `templates/contracts.erb`; `placeholder.erb` stays for `slo.html`. Its
+locals come from `Adapters::ContractsPage`, which turns each row into a fixed
+`data-status` value and plain cell texts, so the template never sees a raw
+broker value it could put into an attribute. The
 table has one `<tr data-status="passed|failed|not-verified">` per row in
 source order. Every value goes through `h`. The only link is
 `fetch.json`'s `broker_url`, rendered only if it still matches `https://`

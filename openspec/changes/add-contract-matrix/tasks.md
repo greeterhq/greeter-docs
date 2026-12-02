@@ -26,41 +26,41 @@
 
 ## 2. Domain model
 
-- [ ] 2.1 Add `Domain::ContractMatrix` and `ContractMatrix::Row` (design D7) to `lib/greeter_docs/domain/`, with no I/O, and update the `ContractSource` port doc; verify `spec/domain/contract_matrix_spec.rb` passes
+- [x] 2.1 Add `Domain::ContractMatrix` and `ContractMatrix::Row` (design D7) to `lib/greeter_docs/domain/`, with no I/O, and update the `ContractSource` port doc; verify `spec/domain/contract_matrix_spec.rb` passes
 
 ## 3. Fetch step
 
-- [ ] 3.1 Add `headers:` to `RawLedgerSource::HttpFetcher#call` (design D4); verify `spec/adapters/raw_ledger_source_spec.rb` and `spec/adapters/input_limits_spec.rb` still pass
-- [ ] 3.2 Add `GreeterDocs::ContractFetch` (design D1, D2, D3, D6): settings checks, the two-selector URL from `CONSUMERS`, status classification, `fetch.json` and `matrix.json` writing, and cleaning `tmp/contracts/` at start; verify the settings, fetch, outage and rejection examples in `spec/bin/contract_fetch_spec.rb` pass
-- [ ] 3.3 Extend redaction to `PACT_BROKER_READ_TOKEN` (design D5), and call `ContractFetch` from `bin/fetch-sources` after `FetchSources`, only if it returned 0, exiting with the first non-zero status (design D2); verify the token example, the 1.20 order examples and all of `spec/bin/fetch_sources_spec.rb` pass
-- [ ] 3.4 Harden `ContractFetch` (design SC1, SC2, SC5): parse the base URL with `URI` and reject userinfo, query, fragment or a missing host; build the matrix URL from fixed parts; fail on `OpenSSL::SSL::SSLError` with "TLS verification failed"; fail when `reason` does not match the SC5 pattern; verify the examples from 1.9–1.11, 1.13 and 1.14 pass
-- [ ] 3.5 Run `gh` child commands with `PACT_BROKER_READ_TOKEN` and `PACT_BROKER_BASE_URL` unset (design SC3); verify the 1.17 example and all of `spec/bin/fetch_sources_spec.rb` pass
+- [x] 3.1 Add `headers:` to `RawLedgerSource::HttpFetcher#call` (design D4); verify `spec/adapters/raw_ledger_source_spec.rb` and `spec/adapters/input_limits_spec.rb` still pass
+- [x] 3.2 Add `GreeterDocs::ContractFetch` (design D1, D2, D3, D6): settings checks, the two-selector URL from `CONSUMERS`, status classification, `fetch.json` and `matrix.json` writing, and cleaning `tmp/contracts/` at start; verify the settings, fetch, outage and rejection examples in `spec/bin/contract_fetch_spec.rb` pass
+- [x] 3.3 Extend redaction to `PACT_BROKER_READ_TOKEN` (design D5), and call `ContractFetch` from `bin/fetch-sources` after `FetchSources`, only if it returned 0, exiting with the first non-zero status (design D2); verify the token example, the 1.20 order examples and all of `spec/bin/fetch_sources_spec.rb` pass
+- [x] 3.4 Harden `ContractFetch` (design SC1, SC2, SC5): parse the base URL with `URI` and reject userinfo, query, fragment or a missing host; build the matrix URL from fixed parts; fail on `OpenSSL::SSL::SSLError` with "TLS verification failed"; fail when `reason` does not match the SC5 pattern; verify the examples from 1.9–1.11, 1.13 and 1.14 pass
+- [x] 3.5 Run `gh` child commands with `PACT_BROKER_READ_TOKEN` and `PACT_BROKER_BASE_URL` unset (design SC3); verify the 1.17 example and all of `spec/bin/fetch_sources_spec.rb` pass
 
 ## 4. Contract source
 
-- [ ] 4.1 Add `Adapters::PactBrokerContractSource` (design D8) reading `fetch.json` and `matrix.json`, re-checking `broker_url` with the SC1 rule, and raising `SourceError` with the file and field path; verify `spec/adapters/pact_broker_contract_source_spec.rb` passes, including the 1.12 example
-- [ ] 4.2 In `Build#documents`, read contracts through `attempt` so a contract `SourceError` fails the build with its message; wire `PactBrokerContractSource.new(workspace_root: root)` in `bin/build-docs`; delete `lib/greeter_docs/adapters/null_contract_source.rb`; verify `spec/build_spec.rb` passes and `grep -rn NullContractSource lib bin` is empty
+- [x] 4.1 Add `Adapters::PactBrokerContractSource` (design D8) reading `fetch.json` and `matrix.json`, re-checking `broker_url` with the SC1 rule, and raising `SourceError` with the file and field path; verify `spec/adapters/pact_broker_contract_source_spec.rb` passes, including the 1.12 example
+- [x] 4.2 In `Build#documents`, read contracts through `attempt` so a contract `SourceError` fails the build with its message; wire `PactBrokerContractSource.new(workspace_root: root)` in `bin/build-docs`; delete `lib/greeter_docs/adapters/null_contract_source.rb`; verify `spec/build_spec.rb` passes and `grep -rn NullContractSource lib bin` is empty
 
 ## 5. Contracts page
 
-- [ ] 5.1 Add `templates/contracts.erb` and render `contracts.html` from it in `ErbHtmlPublisher` (design D9), keeping `placeholder.erb` for `slo.html`; verify the Contracts and SLO examples in `spec/adapters/erb_html_publisher_spec.rb` pass
-- [ ] 5.2 Keep broker values out of attributes and add `rel="noopener noreferrer"` to the broker link (design SC4); verify the 1.15 and 1.16 examples pass
+- [x] 5.1 Add `templates/contracts.erb` and render `contracts.html` from it in `ErbHtmlPublisher` (design D9), keeping `placeholder.erb` for `slo.html`; verify the Contracts and SLO examples in `spec/adapters/erb_html_publisher_spec.rb` pass
+- [x] 5.2 Keep broker values out of attributes and add `rel="noopener noreferrer"` to the broker link (design SC4); verify the 1.15 and 1.16 examples pass
 
 ## 6. Workflow
 
-- [ ] 6.1 Add `PACT_BROKER_READ_TOKEN: ${{ secrets.PACT_BROKER_READ_TOKEN }}` and `PACT_BROKER_BASE_URL: ${{ vars.PACT_BROKER_BASE_URL }}` to the "Fetch sources" step's `env` in `.github/workflows/docs.yml`, and to no other step; verify `spec/workflows/docs_workflow_spec.rb` passes
+- [x] 6.1 Add `PACT_BROKER_READ_TOKEN: ${{ secrets.PACT_BROKER_READ_TOKEN }}` and `PACT_BROKER_BASE_URL: ${{ vars.PACT_BROKER_BASE_URL }}` to the "Fetch sources" step's `env` in `.github/workflows/docs.yml`, and to no other step; verify `spec/workflows/docs_workflow_spec.rb` passes
 
 ## 7. Verify and docs
 
-- [ ] 7.1 Run `bundle exec rubocop` and `bundle exec rspec --format progress --format RepoTraceFormatter` with `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json`; verify both pass and the coverage-of-self example finds exactly one tagged example per scenario
+- [x] 7.1 Run `bundle exec rubocop` and `bundle exec rspec --format progress --format RepoTraceFormatter` with `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json`; verify both pass and the coverage-of-self example finds exactly one tagged example per scenario
 - [ ] 7.2 Run `bin/fetch-sources` with `GH_TOKEN`, `PACT_BROKER_BASE_URL` and `PACT_BROKER_READ_TOKEN` set; verify it exits zero and writes `tmp/contracts/fetch.json` (`state` `fetched`) and `tmp/contracts/matrix.json`
 - [ ] 7.3 Run `bin/build-docs`; verify it exits zero and `_site/contracts.html` shows the live matrix with a link to the broker base URL
 - [ ] 7.4 Run `GITHUB_EVENT_NAME=pull_request bin/fetch-sources` without the broker token, then `bin/build-docs`; verify `_site/contracts.html` says "contract status unavailable (not fetched)"
 - [ ] 7.5 Run `lychee --offline --no-progress _site`; verify it exits zero
-- [ ] 7.6 Update the README's list of sources and required repo settings (`PACT_BROKER_BASE_URL` variable, `PACT_BROKER_READ_TOKEN` secret); verify the README names both
-- [ ] 7.7 Run `openspec validate add-contract-matrix --strict`; verify it passes
+- [x] 7.6 Update the README's list of sources and required repo settings (`PACT_BROKER_BASE_URL` variable, `PACT_BROKER_READ_TOKEN` secret); verify the README names both
+- [x] 7.7 Run `openspec validate add-contract-matrix --strict`; verify it passes
 
 ## Workflow follow-up
 
 - Add the `PACT_BROKER_BASE_URL` variable and `PACT_BROKER_READ_TOKEN` secret to the repo before merging.
-- Archive the change after review and a green `docs.yml` run on main.
+- Archive the change in the change PR, as its last commit, because greeter-docs' build gates its own main specs.
