@@ -52,9 +52,12 @@ Rejected because it returns an empty matrix for this broker (above).
 
 ### D2. Fetch writes the raw body or a record; build validates
 
-New `GreeterDocs::ContractFetch` (next to `DeployedTraceFetch`), called by
-`FetchSources#call` after the prod smoke trace. It takes `env:`, `out:`,
-`err:`, `root:` and an injected `fetcher:`. At start it removes
+New `GreeterDocs::ContractFetch` (next to `DeployedTraceFetch`). It takes
+`root:`, `env:`, `fetcher:`, `out:` and `err:`, and `#call` returns an exit
+status. `bin/fetch-sources` calls it after `FetchSources`, only if
+`FetchSources` returned 0, and exits with the first non-zero status. It is not
+called from inside `FetchSources#call`, so the existing fetch examples, which
+run without broker settings, are unaffected. At start it removes
 `tmp/contracts/` so no stale result survives a failed run. It then writes:
 
 | Outcome | `tmp/contracts/matrix.json` | `tmp/contracts/fetch.json` `state` | Exit |
@@ -138,7 +141,10 @@ Messages built from sourced values keep going through `LogSafe.line`.
 
 ### D8. Parsing and validation (`PactBrokerContractSource`)
 
-`PactBrokerContractSource.new(contracts_dir:)` reads `fetch.json` first
+`PactBrokerContractSource.new(workspace_root:)`, like `ArtifactTraceSource`,
+reads `<workspace_root>/tmp/contracts/` and labels every message with the
+workspace-relative path (`tmp/contracts/fetch.json`, `tmp/contracts/matrix.json`).
+It reads `fetch.json` first
 (missing or wrong `schema` / `state` fails, naming `tmp/contracts/fetch.json`
 and `bin/fetch-sources`). For `fetched`, it reads `matrix.json` (over 5 MiB,
 not JSON, or no `matrix` array fails, naming the file) and validates each row,
@@ -207,6 +213,20 @@ Derived by editing a copy of the captured matrix, not observed:
 
 The capture covers both "verified" and "failed", so no derived fixture is
 needed for those.
+
+### D11. Delta-aware scenario coverage
+
+`spec/coverage_of_self_spec.rb` used to count every heading in the main
+specs plus every heading in in-flight deltas. This change removes two
+requirements, which stay in the main specs until archive, so their scenarios
+could never be tagged and the check could never pass. The check now takes its
+expected pairs from `SpecHelpers::ExpectedScenarios`
+(`spec/support/expected_scenarios.rb`): the main specs with each in-flight
+change applied. ADDED and MODIFIED requirements take their scenarios from the
+delta, REMOVED requirements are dropped, and RENAMED moves scenarios to the
+new name. Archived changes are skipped because they are already in the main
+specs. Specified as the MODIFIED "greeter-docs records its own trace" in the
+docs-deployment delta.
 
 ## Security considerations
 

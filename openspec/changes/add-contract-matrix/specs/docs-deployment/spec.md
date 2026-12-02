@@ -11,6 +11,21 @@ The "Fetch sources" step of the `build` job SHALL set `PACT_BROKER_READ_TOKEN` f
 
 ## MODIFIED Requirements
 
+### Requirement: greeter-docs records its own trace
+greeter-docs SHALL use the RSpec formatter and trace document copied from greeter-cli, with `repo` `greeter-docs`. Run in the build job, it SHALL write `tmp/traces/greeter-docs/repo-trace.json` (schema `greeterhq.repo-trace.v1`) with one result per example tagged with both `requirement` and `scenario`. Each result SHALL hold only the requirement, scenario, status, source and location. Expected scenarios are the main specs with each in-flight change applied.
+
+#### Scenario: The suite writes a v1 trace for greeter-docs
+- **WHEN** a fixture suite with one passing and one skipped tagged example runs with the formatter and `REPO_TRACE_PATH` set
+- **THEN** the file has `schema` `greeterhq.repo-trace.v1`, `repo` `greeter-docs`, `sha`, `run_id` (`GITHUB_RUN_ID` or `null`), `recorded_at`, and two results with statuses `passed` and `skipped`, each with exactly the keys `requirement`, `scenario`, `status`, `source` and `location`
+
+#### Scenario: Every greeter-docs scenario has exactly one tagged example
+- **WHEN** the full suite runs with the formatter
+- **THEN** for every `#### Scenario:` heading in greeter-docs' main specs with each in-flight change applied, the trace has exactly one result with that requirement slug and scenario slug, and no result names a slug that is not such a heading
+
+#### Scenario: A requirement an in-flight change removes is not counted
+- **WHEN** a temporary openspec tree has a main spec with requirements `Kept` and `Dropped`, and a change whose delta lists `Dropped` under `## REMOVED Requirements`, adds `New` with one scenario under `## ADDED Requirements`, and gives `Kept` a new scenario list under `## MODIFIED Requirements`
+- **THEN** the expected scenarios are `Kept`'s scenarios from the delta and `New`'s scenario, and none of `Dropped`'s
+
 ### Requirement: Sources are fetched as shallow main clones and latest main traces
 For each of greeter-core, greeter-cli, greeter-http and greeter-acceptance,
 `bin/fetch-sources` SHALL clone `main` with depth 1 into `tmp/repos/<repo>`. It
