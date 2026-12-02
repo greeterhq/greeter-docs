@@ -181,4 +181,10 @@ fileignoreconfig:
   checksum: 1bb0f938d42710c413b008f87f818478f9a6f7950b518e491d7781bb32f7d843
 - filename: spec/bin/contract_fetch_spec.rb
   checksum: ae129597eb69903e0deb59ab0502ff2d741318e4f9c367c7168c3716501e4bf8
+- filename: lib/greeter_docs/adapters/contracts_page.rb
+  checksum: 2cae9d02e2ebbbc69d5ac1daca0fec5d6d4f6f11fdf9de6561c5d0c0c276df7e
+- filename: lib/greeter_docs/fetch_sources.rb
+  checksum: 46d7b5e62436315cfbafc7ec323074bc66a0ee6d46a9adecb329691a3c4f6e60
+- filename: lib/greeter_docs/adapters/pact_broker_contract_source.rb
+  checksum: 181b447393017becfb16c2de196fb3985123ad84004d3fd445fb898a5d8ab6f7
 version: ""

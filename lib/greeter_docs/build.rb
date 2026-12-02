@@ -51,7 +51,7 @@ module GreeterDocs
       { api: attempt(errors) { port(:api_source).api },
         adrs: attempt(errors, []) { port(:adr_source).adrs },
         diagrams: attempt(errors, []) { port(:diagram_source).diagrams },
-        contracts: port(:contract_source).contracts, slos: port(:slo_source).slos }
+        contracts: attempt(errors) { port(:contract_source).contracts }, slos: port(:slo_source).slos }
     end
 
     # Repo name to Trace from the given port; empty when an optional port is absent.

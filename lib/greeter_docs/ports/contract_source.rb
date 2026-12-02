@@ -5,7 +5,8 @@ module GreeterDocs
   # implements. Source errors are GreeterDocs::SourceError.
   module Ports
     module ContractSource
-      # @return [Object] :not_yet_available until a real source exists
+      # @return [Domain::ContractMatrix] recorded, unavailable or not fetched
+      # @raise [SourceError] when the fetched matrix or the fetch record is invalid
       def contracts = raise(NotImplementedError, "#{self.class}#contracts")
     end
   end

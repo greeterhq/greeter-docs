@@ -22,6 +22,12 @@ module GreeterDocs
                           artifact: 'repo-trace-smoke-prod', file: 'repo-trace-smoke-prod.json', dir: 'prod-smoke' }
     }.freeze
 
+    # gh needs neither broker setting, so child commands run with both unset
+    # (add-contract-matrix design SC3).
+    CHILD_ENV = { 'PACT_BROKER_READ_TOKEN' => nil, 'PACT_BROKER_BASE_URL' => nil }.freeze
+    # Tokens redacted from every line this prints (design D5).
+    SECRETS = %w[GH_TOKEN PACT_BROKER_READ_TOKEN].freeze
+
     class Failed < StandardError; end
 
     # runner: a callable taking an argv and returning [stdout, stderr, success].
@@ -94,13 +100,12 @@ module GreeterDocs
     end
 
     def capture(*argv)
-      stdout, stderr, status = Open3.capture3(*argv, chdir: @root)
+      stdout, stderr, status = Open3.capture3(CHILD_ENV, *argv, chdir: @root)
       [stdout, stderr, status.success?]
     end
 
     def redact(text)
-      token = @env['GH_TOKEN'].to_s
-      token.empty? ? text : text.gsub(token, '***')
+      SECRETS.map { |name| @env[name].to_s }.reject(&:empty?).reduce(text) { |line, token| line.gsub(token, '***') }
     end
   end
 end

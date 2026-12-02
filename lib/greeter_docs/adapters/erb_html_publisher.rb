@@ -86,7 +86,7 @@ module GreeterDocs
       def publish_architecture_and_placeholders
         page('architecture.html', 'architecture', 'Architecture',
              scripts: ['assets/architecture.js'], diagrams: @model.diagrams)
-        page('contracts.html', 'placeholder', 'Contracts', subject: 'Contract tests', state: @model.contracts)
+        page('contracts.html', 'contracts', 'Contracts', **ContractsPage.locals(@model.contracts))
         page('slo.html', 'placeholder', 'SLOs', subject: 'Service level objectives', state: @model.slos)
       end
 
