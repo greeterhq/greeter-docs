@@ -73,20 +73,32 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md
+  checksum: 8ff0c084a1b6ab38e92b3002709e308a1f9772619ac3c2d4701451f1ab60e3c9
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-sources/spec.md
+  checksum: 4e45f0e65113f66a312a1412ab82b6b459bd4ba7f3ef0733dacce2888578cd6f
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/proposal.md
+  checksum: 9b538f4b4204450227d797f0501c1b7be1d02ba5a841cf43dcfb6190849ef409
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-deployment/spec.md
+  checksum: c8784021da221001e916733046d1e8afe3e21332702c60fd373b93b4a2ee8bc8
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/tasks.md
+  checksum: 5e86c995b0e1aec839cdd44b33074ea8a442ed404474434e465bc869d26f6b7e
+- filename: openspec/changes/archive/2026-12-02-add-contract-matrix/design.md
+  checksum: 85943c4bedcf3be2a0bd952a2dfeb257b87fa6c2550c3b0ebf1a0d1ab476a1d8
 - filename: openspec/config.yaml
   checksum: bdc92a7b6b5394bcb5d8f7a37c7ff60fc44bbc90e264c99cc185bf436ace169d
 - filename: openspec/specs/coverage-gate/spec.md
   checksum: 253651c09c784148d506bc1d5e3910a2fad08b3ff4b80684f61ba9af893a6245
 - filename: openspec/specs/docs-site/spec.md
-  checksum: b35a5c8399a540e09bf08d19b69ff789dbed873f904ac7b704e8c701ef90a1fc
+  checksum: faa4873677d44d5e118111552f82d630e85e13761ef73f5662bcaa1fdb61a591
 - filename: openspec/specs/docs-sources/spec.md
-  checksum: b35a99085c13a6d0098534c78f1e0ea371eb844a9dc18a6b51ca2eb6da4159c7
+  checksum: b64892b6d610d80391b047c9fb91ee5b95c047f5431ea76495083372e144d941
 - filename: openspec/specs/docs-deployment/spec.md
-  checksum: 4d8f173f4f77fe4f34917dab4fea79fc9688d95115ee93cac65d15e760d53954
+  checksum: 04400b7d3219211bf9551a04e608a417219ff71d44db028d0088f21f18173b73
 - filename: spec/adapters/artifact_trace_source_spec.rb
   checksum: 227a635c8f72c2a700d7185f71e1bb86c053699c570e55c6906f5466b4e7bb79
 - filename: spec/adapters/erb_html_publisher_spec.rb
-  checksum: 1273e146484bd1b409899093bd8615efc1a992d2a354249aa4eb9ef9daf9943d
+  checksum: d6605708b4d1d5510424ffc393815683d127c025e8482342b3bf29333190da0c
 - filename: spec/adapters/file_api_source_spec.rb
   checksum: 087be65ec17516e9d3d3a48cc3aebfd1671b4e9ac06d3892fcfb629c9354bc0b
 - filename: spec/domain/coverage_rule_spec.rb
@@ -138,7 +150,7 @@ fileignoreconfig:
 - filename: spec/fixtures/traces/greeter-acceptance/repo-trace.json
   checksum: e54b141d36f9caa10f387b8d790174f1a2e44fd191a4558ef02328e16cfd5ee4
 - filename: spec/build_spec.rb
-  checksum: a987c108faccced222eb06e4f9bf0acc8fd87e774105c446d6e1ddcad860b8a7
+  checksum: a7d6f780db93899c7923f865a94d06663bde3bea2cfd5fb655b181ebd70ba9d6
 - filename: spec/fixtures/repos/greeter-cli/openspec/specs/release/acceptance-gate/spec.md
   checksum: 5e7583ae59c8710a51ed23dd789cc7d5475e9ae6216e75bfa0d5d38fc358dd0f
 - filename: spec/fixtures/repos/greeter-cli/openspec/specs/tooling/live-docs-traceability/spec.md
@@ -146,9 +158,33 @@ fileignoreconfig:
 - filename: spec/fixtures/traces/greeter-cli/repo-trace.json
   checksum: 89c0473538001977faf272b59133fa7223f5d4bbf6664946409e9a7df83f2c96
 - filename: spec/workflows/docs_workflow_spec.rb
-  checksum: bdeab2711969189a59d8a7b0e33b993fa4469f718607f7a8fd72b2490943dfcf
+  checksum: ac00d79efbceda92d2b730b3ade79db57b58558c843123a970c463566e1e0b7a
 - filename: templates/repo.erb
   checksum: 7b4ed803bffd72a19930dc3d9759ccd15661a55615d0fad4574dd9bae4b5e568
 - filename: templates/traceability.erb
   checksum: 297ea76463d2b4aaa73c27eaa60e6057bb8178b6be0c88b81476d49fb76bcc5e  
+- filename: spec/adapters/pact_broker_contract_source_spec.rb
+  checksum: 6d26a4cd6fffc0944b91ecddff0efae0aafde1b2565f690f80943f549a5fccce
+- filename: spec/fixtures/contracts/matrix-empty.json
+  checksum: 7fa2b8c924e2a7febc7c17912790d4875a36a1f3342170c1a147051e597830f1
+- filename: spec/fixtures/contracts/matrix-not-verified.json
+  checksum: fdddd017794b360c3c5fbc29aca22efb098521827e31373e21984f6d3acd11c8
+- filename: spec/fixtures/contracts/matrix-wrong-type.json
+  checksum: 1341b2fa0912e388b5b4effe6a68c623683ea1a968c27dc34b920dd955b055ff
+- filename: spec/fixtures/contracts/matrix-greeter-http-main.json
+  checksum: b517bf704835cd864642835bc30bfdc5e955150a83453f731ac48ddfcbcc0b6d
+- filename: spec/fixtures/contracts/matrix-missing-field.json
+  checksum: b934d343d6f4597ba0c031c5a6c2d953dcaabe640335de67445463b90ceea021
+- filename: spec/fixtures/contracts/matrix-script.json
+  checksum: e0d7962e1c405475249b7d9b2e17180a0cf3148ade627632aaf06b943e7e9eac
+- filename: spec/domain/contract_matrix_spec.rb
+  checksum: 1bb0f938d42710c413b008f87f818478f9a6f7950b518e491d7781bb32f7d843
+- filename: spec/bin/contract_fetch_spec.rb
+  checksum: ae129597eb69903e0deb59ab0502ff2d741318e4f9c367c7168c3716501e4bf8
+- filename: lib/greeter_docs/adapters/contracts_page.rb
+  checksum: 2cae9d02e2ebbbc69d5ac1daca0fec5d6d4f6f11fdf9de6561c5d0c0c276df7e
+- filename: lib/greeter_docs/fetch_sources.rb
+  checksum: 46d7b5e62436315cfbafc7ec323074bc66a0ee6d46a9adecb329691a3c4f6e60
+- filename: lib/greeter_docs/adapters/pact_broker_contract_source.rb
+  checksum: 181b447393017becfb16c2de196fb3985123ad84004d3fd445fb898a5d8ab6f7
 version: ""

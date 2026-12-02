@@ -1,0 +1,136 @@
+# docs-sources delta
+
+## ADDED Requirements
+
+### Requirement: SLOs are not yet available
+Until a real SLO source exists, the SLO source SHALL return "not yet available"
+and SHALL NOT fail the build.
+
+#### Scenario: The null SLO source returns not yet available
+- **WHEN** the SLO source is asked for data
+- **THEN** it returns the "not yet available" state without raising
+
+### Requirement: The contract matrix is fetched from the Pact Broker
+`bin/fetch-sources` SHALL GET `$PACT_BROKER_BASE_URL/matrix?q[][pacticipant]=greeter-acceptance&q[][pacticipant]=greeter-http&q[][branch]=main&latestby=cvp&limit=100` with `Authorization: Bearer $PACT_BROKER_READ_TOKEN` and `Accept: application/hal+json`, through an injected fetcher that follows no redirects and reads at most 5 MiB. On HTTP 200 it SHALL write the body unchanged to `tmp/contracts/matrix.json`.
+
+#### Scenario: The fetch requests the two-sided main matrix
+- **WHEN** `bin/fetch-sources` runs with a base URL, a token and a stubbed fetcher that returns 200 with the captured matrix fixture
+- **THEN** the fetcher received exactly that URL and those two headers, it was not asked to follow redirects, `tmp/contracts/matrix.json` is byte-identical to the fixture, and the fetch exits zero
+
+### Requirement: A broker outage is recorded and does not fail the build
+A refused or reset connection, a DNS failure, a timeout or an HTTP 5xx SHALL be recorded under `tmp/contracts/` as an outage with its reason (`HTTP <3 digits>` or a named error class) and no body. The fetch SHALL print a `::warning::` saying contract status is unavailable and exit zero. A TLS error, or a reason of any other form, is not an outage and SHALL fail the fetch.
+
+#### Scenario: A timeout is recorded as an outage
+- **WHEN** the stubbed fetcher raises a timeout
+- **THEN** the fetch exits zero, prints a line starting `::warning::` that contains `contract status unavailable`, writes an outage record, and writes no `tmp/contracts/matrix.json`
+
+#### Scenario: A broker 5xx is recorded without its body
+- **WHEN** the stubbed fetcher returns HTTP 503 with body `upstream down`
+- **THEN** the fetch exits zero, prints a `::warning::` line containing `503`, and no file under `tmp/contracts/` contains `upstream down`
+
+#### Scenario: TLS error fails the build
+- **WHEN** the stubbed fetcher raises `OpenSSL::SSL::SSLError` with message `certificate verify failed`
+- **THEN** the fetch exits non-zero with a message containing `TLS verification failed` and `OpenSSL::SSL::SSLError`, not containing `certificate verify failed`, prints no `::warning::` line, and writes nothing under `tmp/contracts/`
+
+#### Scenario: Outage reason must match the allowed pattern
+- **WHEN** the stubbed fetcher raises an anonymous subclass of `SocketError`, whose class has no name, so its reason is neither `HTTP <3 digits>` nor a named class
+- **THEN** the fetch exits non-zero with a message containing `outage reason`, prints no line starting `::warning::`, and writes nothing under `tmp/contracts/`
+
+### Requirement: A rejected or misdirected broker request fails the fetch
+HTTP 401 or 403 SHALL fail the fetch with a message that the read token was rejected. HTTP 404 SHALL fail with a message to check `PACT_BROKER_BASE_URL` and the pacticipant names. Any other non-200 status SHALL fail and name the status. Only the status code is read on these paths; the body is never read, stored or echoed.
+
+#### Scenario: A 401 says the token was rejected
+- **WHEN** the stubbed fetcher returns 401 with the captured `matrix-401.json` body
+- **THEN** the fetch exits non-zero, its error output contains `401` and `token was rejected`, does not contain `Unauthorized`, and nothing is written under `tmp/contracts/`
+
+#### Scenario: A 404 points at the base URL and pacticipants
+- **WHEN** the stubbed fetcher returns 404
+- **THEN** the fetch exits non-zero and its error output contains `404`, `PACT_BROKER_BASE_URL`, `greeter-acceptance` and `greeter-http`
+
+#### Scenario: A redirect is not followed and fails
+- **WHEN** the stubbed fetcher returns 302
+- **THEN** the fetch exits non-zero, its error output contains `302`, and the fetcher was called once
+
+### Requirement: Broker settings are checked before fetching
+A missing or non-https `PACT_BROKER_BASE_URL` SHALL fail the fetch. A missing `PACT_BROKER_READ_TOKEN` SHALL be recorded as "not fetched" and exit zero only when `GITHUB_EVENT_NAME` is `pull_request`; on any other event it SHALL fail the fetch. No request is made in any of these cases.
+
+#### Scenario: A pull request without a token is not fetched
+- **WHEN** `bin/fetch-sources` runs with `GITHUB_EVENT_NAME=pull_request`, a valid base URL and no token
+- **THEN** the fetcher is not called, a "not fetched" record is written, and the fetch exits zero
+
+#### Scenario: A push without a token fails
+- **WHEN** `bin/fetch-sources` runs with `GITHUB_EVENT_NAME=push`, a valid base URL and no token
+- **THEN** the fetcher is not called and the fetch exits non-zero with a message containing `PACT_BROKER_READ_TOKEN` and `push`
+
+#### Scenario: A missing or http base URL fails
+- **WHEN** `PACT_BROKER_BASE_URL` is unset, or is `http://greeterhq.pactflow.io`
+- **THEN** the fetcher is not called and the fetch exits non-zero with a message containing `PACT_BROKER_BASE_URL` and `https`
+
+### Requirement: Broker URL is validated before any request
+`PACT_BROKER_BASE_URL` SHALL be an absolute `https` URL with a host and no userinfo, query or fragment. Otherwise the fetch SHALL fail before any request, naming the variable and the rule broken but not echoing its value. The matrix URL SHALL be the base URL without a trailing `/`, plus `/matrix` and the fixed query. The build SHALL apply the same rule to the recorded `broker_url`.
+
+#### Scenario: Userinfo is rejected
+- **WHEN** `PACT_BROKER_BASE_URL` is `https://reader:s3cret@greeterhq.pactflow.io`
+- **THEN** the fetcher is not called and the fetch exits non-zero with a message containing `PACT_BROKER_BASE_URL` and `userinfo`, and no output contains `s3cret`
+
+#### Scenario: Query or fragment is rejected
+- **WHEN** `PACT_BROKER_BASE_URL` is `https://greeterhq.pactflow.io/?x=1`, or `https://greeterhq.pactflow.io/#top`
+- **THEN** the fetcher is not called and the fetch exits non-zero with a message containing `PACT_BROKER_BASE_URL` and `query` or `fragment` respectively
+
+#### Scenario: Matrix URL is built from fixed parts
+- **WHEN** `PACT_BROKER_BASE_URL` is `https://greeterhq.pactflow.io/`, and again `https://greeterhq.pactflow.io/broker`
+- **THEN** the fetcher is called with `https://greeterhq.pactflow.io/matrix?` and `https://greeterhq.pactflow.io/broker/matrix?` respectively, each followed by exactly the fixed query, with no `//` after the host
+
+#### Scenario: Build rechecks the broker URL
+- **WHEN** `tmp/contracts/fetch.json` has `broker_url` `https://reader:s3cret@greeterhq.pactflow.io`
+- **THEN** the build exits non-zero with a message containing `tmp/contracts/fetch.json`, `broker_url` and `userinfo`, not containing `s3cret`, and publishes nothing
+
+### Requirement: The broker token is never echoed
+No output, error message or file written by the fetch or the build SHALL contain the value of `PACT_BROKER_READ_TOKEN`.
+
+#### Scenario: The broker token is not echoed on failure
+- **WHEN** the fetch runs with token `pb-secret-123` and the stubbed fetcher raises an error whose message contains `pb-secret-123`, and again returns 500
+- **THEN** neither run's output, error output nor any file under `tmp/contracts/` contains `pb-secret-123`
+
+### Requirement: The contract matrix is validated before use
+The build SHALL read `tmp/contracts/`. Each `matrix[]` row SHALL have string `consumer.name` and `consumer.version.number`, `consumer.version.environments` as objects with a string `name`, `provider.version` null or likewise shaped, and `verificationResult` null or with boolean `success` and ISO 8601 `verifiedAt`. Anything else SHALL fail the build naming the file and field. Unknown fields are ignored.
+
+#### Scenario: The captured matrix is read
+- **WHEN** the source reads the captured `matrix-greeter-http-main.json`
+- **THEN** it returns four rows in response order: the first with consumer version `c177381c6af2a84b0f69abba0cfa9db3d7dc7f38` in `stage` and `prod`, provider version `a72479115e0aba05ba6070fadeb164889e32be18` in `stage` and `prod`, passed at `2026-12-01T15:17:35Z`; the last two failed against provider version `7dc4371a910f26f70838ad2b98112c414ddb1565` with no environments
+
+#### Scenario: A missing field fails the build and is named
+- **WHEN** the matrix fixture's second row has no `consumer.version.number`
+- **THEN** the build exits non-zero with a message containing `tmp/contracts/matrix.json` and `matrix[1].consumer.version.number`
+
+#### Scenario: A field of the wrong type fails the build and is named
+- **WHEN** the matrix fixture's first row has `verificationResult.success` `"true"` (a string)
+- **THEN** the build exits non-zero with a message containing `tmp/contracts/matrix.json` and `matrix[0].verificationResult.success`
+
+#### Scenario: A matrix that is not JSON fails the build
+- **WHEN** `tmp/contracts/matrix.json` is not valid JSON, or has no `matrix` array
+- **THEN** the build exits non-zero with a message containing `tmp/contracts/matrix.json` and, for the second case, `matrix`
+
+#### Scenario: A build without a fetch record fails
+- **WHEN** `tmp/contracts/` holds neither a matrix nor an outage or "not fetched" record
+- **THEN** the build exits non-zero with a message containing `tmp/contracts/` and `bin/fetch-sources`
+
+### Requirement: A matrix row without a verification is not verified
+A row whose `verificationResult` is null SHALL be returned as "not verified", whether or not its `provider.version` is also null.
+
+#### Scenario: Null verification rows are not verified
+- **WHEN** the source reads the derived not-verified fixture, whose first row has `verificationResult` and `provider.version` null and whose second row has only `verificationResult` null
+- **THEN** both rows are returned as "not verified", the first with no provider version and the second with its provider version
+
+### Requirement: An empty matrix is valid
+A matrix with no rows SHALL be returned as an empty matrix and SHALL NOT fail the build.
+
+#### Scenario: An empty matrix is read
+- **WHEN** the source reads the derived empty fixture (`"matrix": []`)
+- **THEN** it returns a recorded matrix with no rows and no error
+
+## REMOVED Requirements
+
+### Requirement: Contracts and SLOs are not yet available
+**Reason**: Contracts now come from the Pact Broker matrix through `PactBrokerContractSource`; `NullContractSource` is deleted.
+**Migration**: The SLO half moves to "SLOs are not yet available". Contract behaviour is covered by the contract matrix requirements above.

@@ -20,23 +20,31 @@ module GreeterDocs
       # connection; #call connects. Redirects are returned as their status,
       # never followed, and the body is read up to Limits::MAX_BYTES + 1.
       class HttpFetcher
-        attr_reader :open_timeout, :read_timeout, :max_bytes
+        attr_reader :open_timeout, :read_timeout, :max_bytes, :body_statuses
 
-        def initialize(open_timeout: 10, read_timeout: 10, max_bytes: Limits::MAX_BYTES)
+        # body_statuses: when given, the body is read only for those statuses
+        # and is nil otherwise (the contract fetch reads no non-200 body).
+        def initialize(open_timeout: 10, read_timeout: 10, max_bytes: Limits::MAX_BYTES, body_statuses: nil)
           @open_timeout = open_timeout
           @read_timeout = read_timeout
           @max_bytes = max_bytes
+          @body_statuses = body_statuses
         end
 
         def follows_redirects?
           false
         end
 
-        def call(url)
+        # headers: request headers to send (add-contract-matrix design D4); the
+        # ledger source sends none. TLS peers are verified (Net::HTTP's default).
+        def call(url, headers: {})
           uri = URI(url)
           Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https', open_timeout: open_timeout,
                                               read_timeout: read_timeout) do |http|
-            http.request_get(uri.request_uri) { |response| return [response.code.to_i, capped_body(response)] }
+            http.request_get(uri.request_uri, headers) do |response|
+              status = response.code.to_i
+              return [status, body_statuses.nil? || body_statuses.include?(status) ? capped_body(response) : nil]
+            end
           end
         end
 

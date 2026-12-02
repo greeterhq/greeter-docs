@@ -1,0 +1,21 @@
+<h1>Contracts</h1>
+<p>Consumer-driven contract verifications from the Pact Broker: for each greeter-acceptance version, the latest verification by a greeter-http version on main, and where each version is deployed.</p>
+<%- if broker_url -%>
+<p><a href="<%= h(broker_url) %>" rel="noopener noreferrer">Open the Pact Broker</a></p>
+<%- end -%>
+<%- if contracts.not_fetched? -%>
+<p>contract status unavailable (not fetched)</p>
+<%- elsif contracts.unavailable? -%>
+<p>contract status unavailable</p>
+<%- elsif contracts.empty? -%>
+<p>no contract verifications recorded</p>
+<%- else -%>
+<table>
+<thead><tr><th>Consumer</th><th>Consumer version</th><th>Consumer environments</th><th>Provider version</th><th>Provider environments</th><th>Result</th><th>Verified at</th></tr></thead>
+<tbody>
+<%- rows.each do |(status, cells)| -%>
+<tr data-status="<%= h(status) %>"><%- cells.each do |text| -%><td><%= h(text) %></td><%- end -%></tr>
+<%- end -%>
+</tbody>
+</table>
+<%- end -%>

@@ -23,9 +23,9 @@
     },
     {
       "name": "protect-tests-during-apply",
-      "description": "Block agent writes to spec/ and features/ unless I approve",
+      "description": "Block agent writes to spec/, features/, .kiro/hooks/ and bin/guard-test-edits unless the user has created tmp/allow-test-edits (user-only; decisions logged to tmp/guard.log)",
       "trigger": "PreToolUse",
-      "matcher": "fs_write|str_replace|fs_append",
+      "matcher": "fs_write|str_replace|fs_append|delete_file|smart_relocate|semantic_rename|execute_bash|run_command",
       "action": {
         "type": "command",
         "command": "source \"$HOME/.rvm/environments/ruby-3.3.13\" && bin/guard-test-edits"

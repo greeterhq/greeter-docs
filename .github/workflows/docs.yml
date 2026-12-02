@@ -53,9 +53,14 @@ jobs:
           permission-contents: read
           permission-actions: read
 
+      # The Pact Broker read token and base URL reach this step only
+      # (add-contract-matrix). Fork pull requests get no secrets; the contract
+      # page then says "contract status unavailable (not fetched)".
       - name: Fetch sources
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PACT_BROKER_BASE_URL: ${{ vars.PACT_BROKER_BASE_URL }}
+          PACT_BROKER_READ_TOKEN: ${{ secrets.PACT_BROKER_READ_TOKEN }}
         run: bin/fetch-sources
 
       - name: Install lychee

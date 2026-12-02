@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
-RSpec.describe 'GreeterDocs::Adapters::NullContractSource and NullSloSource' do
-  context 'when no real source exists yet', requirement: 'contracts-and-slos-are-not-yet-available',
-                                            scenario: 'null-sources-return-not-yet-available' do
-    it 'returns the not yet available state from both, without raising' do
-      expect(GreeterDocs::Adapters::NullContractSource.new.contracts).to eq(:not_yet_available)
+RSpec.describe 'GreeterDocs::Adapters::NullSloSource' do
+  context 'when no real SLO source exists yet', requirement: 'slos-are-not-yet-available',
+                                                scenario: 'the-null-slo-source-returns-not-yet-available' do
+    it 'returns the not yet available state without raising' do
       expect(GreeterDocs::Adapters::NullSloSource.new.slos).to eq(:not_yet_available)
     end
   end

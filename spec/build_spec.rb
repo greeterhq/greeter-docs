@@ -9,6 +9,8 @@ RSpec.describe 'GreeterDocs::Build' do
     with_fetched_workspace do |root|
       @root = root
       @site = File.join(root, '_site')
+      # What bin/fetch-sources leaves for the contract source: the captured matrix.
+      write_contract_files(root)
       example.run
     end
   end
@@ -38,7 +40,7 @@ RSpec.describe 'GreeterDocs::Build' do
                                                 'greeter-http' => File.join(repos_dir, 'greeter-http', 'docs', 'adr')
                                               }),
       diagram_source: adapters::FileDiagramSource.new(dir: File.join(SpecHelpers::ROOT, 'docs', 'diagrams')),
-      contract_source: adapters::NullContractSource.new,
+      contract_source: adapters::PactBrokerContractSource.new(workspace_root: root),
       slo_source: adapters::NullSloSource.new,
       publisher: adapters::ErbHtmlPublisher.new(templates_dir: File.join(SpecHelpers::ROOT, 'templates'),
                                                 output_dir: site),
@@ -128,6 +130,56 @@ RSpec.describe 'GreeterDocs::Build' do
       expect(outcome.exit_code).to eq(0), outcome.lines.join("\n")
       stage = File.read(File.join(site, 'traceability.html'))[%r{<section[^>]*id="stage"[^>]*>(.*?)</section>}m, 1]
       expect(stage).to include('not yet recorded')
+    end
+  end
+
+  context 'when the contract broker was down',
+          requirement: 'the-contracts-page-says-when-contract-status-is-unavailable',
+          scenario: 'an-outage-renders-contract-status-unavailable' do
+    it 'exits zero and the Contracts page says contract status unavailable with no table' do
+      cover_http_requirement
+      write_contract_files(root, matrix: nil, record: { 'state' => 'unavailable', 'reason' => 'Net::ReadTimeout' })
+
+      outcome = build
+
+      expect(outcome.exit_code).to eq(0), outcome.lines.join("\n")
+      contracts = File.read(File.join(site, 'contracts.html'))
+      expect(contracts).to include('contract status unavailable')
+      expect(contracts).not_to include('<table')
+    end
+  end
+
+  describe 'contract source errors (add-contract-matrix)' do
+    it 'fails on a recorded broker URL with userinfo, naming fetch.json, without the password or a site' do
+      cover_http_requirement
+      write_contract_files(root, record: { 'broker_url' => 'https://reader:s3cret@greeterhq.pactflow.io' })
+
+      outcome = build
+
+      expect(outcome.exit_code).not_to eq(0)
+      expect(outcome.lines.join("\n")).to include('tmp/contracts/fetch.json', 'broker_url', 'userinfo')
+      expect(outcome.lines.join("\n")).not_to include('s3cret')
+      expect(File).not_to exist(site)
+    end
+
+    it 'fails on a malformed matrix, naming the file and field, and writes no site' do
+      cover_http_requirement
+      write_contract_files(root, matrix: 'matrix-missing-field.json')
+
+      outcome = build
+
+      expect(outcome.exit_code).not_to eq(0)
+      expect(outcome.lines.join("\n")).to include('tmp/contracts/matrix.json', 'matrix[1].consumer.version.number')
+      expect(File).not_to exist(site)
+    end
+
+    it 'publishes the captured matrix on the Contracts page' do
+      cover_http_requirement
+
+      outcome = build
+
+      expect(outcome.exit_code).to eq(0), outcome.lines.join("\n")
+      expect(File.read(File.join(site, 'contracts.html'))).to include('c177381c6af2a84b0f69abba0cfa9db3d7dc7f38')
     end
   end
 
