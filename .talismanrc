@@ -82,7 +82,7 @@ fileignoreconfig:
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-deployment/spec.md
   checksum: c8784021da221001e916733046d1e8afe3e21332702c60fd373b93b4a2ee8bc8
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/tasks.md
-  checksum: ba0f2b768d7b7f7b2b3a6b9a8cb2f8b07758c03a10a3b2c32f1ac60cb4da03bc
+  checksum: 5e86c995b0e1aec839cdd44b33074ea8a442ed404474434e465bc869d26f6b7e
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/design.md
   checksum: 85943c4bedcf3be2a0bd952a2dfeb257b87fa6c2550c3b0ebf1a0d1ab476a1d8
 - filename: openspec/config.yaml
