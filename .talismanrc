@@ -73,6 +73,12 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
+- filename: openspec/changes/add-slo-pages/design.md
+  checksum: 7545d26eb619981a5054367f4a770e5cc6c2cf9ab5e7d83f9429fce7db3801e9
+- filename: openspec/changes/add-slo-pages/tasks.md
+  checksum: 3f7beaaa9f279f26aab0ea1ac0fddf6c806e4ccdf73788096bfdfbd355324b8d
+- filename: openspec/changes/add-slo-pages/proposal.md
+  checksum: 4c2078d6e5d9c57415dd9366be10402e03f59fc2eb7be4f43c7f05357316d01a
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md
   checksum: 8ff0c084a1b6ab38e92b3002709e308a1f9772619ac3c2d4701451f1ab60e3c9
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-sources/spec.md
