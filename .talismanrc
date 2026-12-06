@@ -51,6 +51,8 @@ fileignoreconfig:
   checksum: c6bdd8aa10b8aa5ba3dde78a8ec8e3422c834d265433612d3ced275d12aa92db
 - filename: .kiro/steering/testing-discipline.md
   checksum: df20f2183e8a82f2ad982547b3c779f74c44e51ad0a8d2a08ae725d75f791dee
+- filename: .kiro/steering/security-review.md
+  checksum: 8736439ce36cc32f1b8a7cc2a45e2839bdf55586f72b596d1801557a9e02dcdc
 - filename: Gemfile.lock
   checksum: 8af725711082b9a83c17fb560a54d205cd93347f746ea2aefb4226c42af6bd86
 - filename: README.md
