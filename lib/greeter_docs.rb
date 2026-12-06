@@ -14,6 +14,7 @@ require_relative 'greeter_docs/domain/slug'
 require_relative 'greeter_docs/domain/models'
 require_relative 'greeter_docs/domain/ledger_view'
 require_relative 'greeter_docs/domain/contract_matrix'
+require_relative 'greeter_docs/domain/slo'
 require_relative 'greeter_docs/domain/coverage_rule'
 
 %w[spec_source trace_source ledger_source api_source adr_source diagram_source contract_source slo_source
