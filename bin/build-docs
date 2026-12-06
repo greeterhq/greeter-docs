@@ -28,7 +28,7 @@ outcome = GreeterDocs::Build.new(
                                                    'greeter-http' => File.join(http_dir, 'docs', 'adr') }),
   diagram_source: adapters::FileDiagramSource.new(dir: File.join(root, 'docs', 'diagrams')),
   contract_source: adapters::PactBrokerContractSource.new(workspace_root: root),
-  slo_source: adapters::NullSloSource.new,
+  slo_source: adapters::FileSloSource.new(workspace_root: root),
   publisher: adapters::ErbHtmlPublisher.new(templates_dir: File.join(root, 'templates'),
                                             output_dir: File.join(root, '_site')),
   clock: -> { Time.now }

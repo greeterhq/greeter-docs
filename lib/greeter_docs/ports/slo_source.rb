@@ -5,7 +5,9 @@ module GreeterDocs
   # implements. Source errors are GreeterDocs::SourceError.
   module Ports
     module SloSource
-      # @return [Object] :not_yet_available until a real source exists
+      # @return [Domain::SloView] the SLO definitions with the latest report's
+      #   figures, no report, or not fetched
+      # @raise [SourceError] when the definitions, the report or the fetch record is invalid
       def slos = raise(NotImplementedError, "#{self.class}#slos")
     end
   end

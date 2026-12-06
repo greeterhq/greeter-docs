@@ -14,14 +14,16 @@ require_relative 'greeter_docs/domain/slug'
 require_relative 'greeter_docs/domain/models'
 require_relative 'greeter_docs/domain/ledger_view'
 require_relative 'greeter_docs/domain/contract_matrix'
+require_relative 'greeter_docs/domain/slo'
 require_relative 'greeter_docs/domain/coverage_rule'
 
 %w[spec_source trace_source ledger_source api_source adr_source diagram_source contract_source slo_source
    publisher].each { |port| require_relative "greeter_docs/ports/#{port}" }
 
 %w[limits git_spec_source artifact_trace_source raw_ledger_source file_api_source file_adr_source
-   file_diagram_source pact_broker_contract_source null_slo_source markdown markdown_inline erb_view site_assets
-   contracts_page erb_html_publisher].each do |adapter|
+   file_diagram_source pact_broker_contract_source file_slo_source markdown markdown_inline erb_view
+   site_assets
+   contracts_page slo_page erb_html_publisher].each do |adapter|
   require_relative "greeter_docs/adapters/#{adapter}"
 end
 
@@ -31,3 +33,4 @@ require_relative 'greeter_docs/deployed_trace_fetch'
 require_relative 'greeter_docs/broker_url'
 require_relative 'greeter_docs/broker_request'
 require_relative 'greeter_docs/contract_fetch'
+require_relative 'greeter_docs/slo_report_fetch'

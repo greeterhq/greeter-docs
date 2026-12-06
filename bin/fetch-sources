@@ -7,7 +7,11 @@
 #
 # Then, only if that succeeded, fetches the Pact Broker contract matrix into
 # tmp/contracts/ (add-contract-matrix design D2). Needs PACT_BROKER_BASE_URL and,
-# except on a pull request, PACT_BROKER_READ_TOKEN. Exits with the first
+# except on a pull request, PACT_BROKER_READ_TOKEN.
+#
+# Then, only if both succeeded, downloads greeter-http's latest prod SLO report
+# (the `slo-report` artifact of slo-report.yml) into tmp/reports/greeter-http/
+# with the same GH_TOKEN (add-slo-pages design D1). Exits with the first
 # non-zero status.
 root = File.expand_path('..', __dir__)
 $LOAD_PATH.unshift(File.join(root, 'lib'))
@@ -18,4 +22,5 @@ if status.zero?
   status = GreeterDocs::ContractFetch.new(root: root, env: ENV, fetcher: GreeterDocs::ContractFetch.default_fetcher,
                                           out: $stdout, err: $stderr).call
 end
+status = GreeterDocs::SloReportFetch.new(root: root, env: ENV, out: $stdout, err: $stderr).call if status.zero?
 exit status

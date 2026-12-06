@@ -260,16 +260,19 @@ RSpec.describe 'GreeterDocs::ContractFetch' do
   describe 'bin/fetch-sources order' do
     let(:script) { File.join(SpecHelpers::ROOT, 'bin', 'fetch-sources') }
 
-    # Loads bin/fetch-sources with both fetches stubbed; returns its exit status.
-    def run_script(sources_status, contracts_status = 0)
+    # Loads bin/fetch-sources with all three fetches stubbed (the SLO report
+    # step from add-slo-pages design D1); returns its exit status and the doubles.
+    def run_script(sources_status, contracts_status = 0, slo_status = 0)
       sources = instance_double(GreeterDocs::FetchSources, call: sources_status)
       contracts = instance_double(GreeterDocs::ContractFetch, call: contracts_status)
+      slo = instance_double(GreeterDocs::SloReportFetch, call: slo_status)
       allow(GreeterDocs::FetchSources).to receive(:new).and_return(sources)
       allow(GreeterDocs::ContractFetch).to receive_messages(new: contracts, default_fetcher: :fetcher)
+      allow(GreeterDocs::SloReportFetch).to receive(:new).and_return(slo)
       load script
       raise 'bin/fetch-sources did not exit'
     rescue SystemExit => e
-      [e.status, sources, contracts]
+      [e.status, sources, contracts, slo]
     end
 
     it 'runs the contract fetch after the source fetch and exits zero when both succeed' do
@@ -290,6 +293,37 @@ RSpec.describe 'GreeterDocs::ContractFetch' do
 
     it 'exits with the contract fetch status when only it fails' do
       status, = run_script(0, 1)
+
+      expect(status).to eq(1)
+    end
+
+    it 'runs the SLO report fetch after the contract fetch when both earlier steps succeed' do
+      status, sources, contracts, slo = run_script(0, 0, 0)
+
+      expect(status).to eq(0)
+      expect(sources).to have_received(:call).ordered
+      expect(contracts).to have_received(:call).ordered
+      expect(slo).to have_received(:call).ordered
+    end
+
+    it 'skips the SLO report fetch when the source fetch fails' do
+      status, _sources, _contracts, slo = run_script(1)
+
+      expect(status).to eq(1)
+      expect(slo).not_to have_received(:call)
+      expect(GreeterDocs::SloReportFetch).not_to have_received(:new)
+    end
+
+    it 'skips the SLO report fetch when the contract fetch fails' do
+      status, _sources, _contracts, slo = run_script(0, 1)
+
+      expect(status).to eq(1)
+      expect(slo).not_to have_received(:call)
+      expect(GreeterDocs::SloReportFetch).not_to have_received(:new)
+    end
+
+    it 'exits with the SLO report fetch status when only it fails' do
+      status, = run_script(0, 0, 1)
 
       expect(status).to eq(1)
     end

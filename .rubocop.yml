@@ -38,7 +38,6 @@ RSpec/DescribeClass:
     - 'spec/support/log_safety_spec.rb'
     - 'spec/coverage_of_self_spec.rb'
     - 'spec/adapters/file_adr_and_diagram_source_spec.rb'
-    - 'spec/adapters/null_sources_spec.rb'
     - 'spec/adapters/input_limits_spec.rb'
     - 'spec/support/repo_trace_formatter_spec.rb'
 

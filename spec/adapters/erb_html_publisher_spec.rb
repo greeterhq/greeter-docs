@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'cgi'
 require 'open3'
 
 RSpec.describe 'GreeterDocs::Adapters::ErbHtmlPublisher' do
@@ -252,12 +253,176 @@ RSpec.describe 'GreeterDocs::Adapters::ErbHtmlPublisher' do
     end
   end
 
-  context 'with the SLO placeholder', requirement: 'the-slo-page-is-a-placeholder',
-                                      scenario: 'the-slo-page-says-not-yet-available' do
-    it 'publishes slo.html saying not yet available' do
-      publish(model(repos: []))
+  # ---- SLO page (add-slo-pages) ----
 
-      expect(page('slo.html')).to include('not yet available')
+  # The page's content, without the shared layout (nav, footer).
+  def slo_content
+    page('slo.html')[%r{<main>(.*)</main>}m, 1] || raise('no <main> in slo.html')
+  end
+
+  # Publishes a site whose SLO view is read through FileSloSource from a temp
+  # workspace (see SpecHelpers#write_slo_files for the arguments).
+  def publish_slos(**files)
+    publish(model(repos: [], slos: slos_from(**files)))
+  end
+
+  # SLO name => section HTML, in page order; the name is the section's <h2>.
+  def slo_sections
+    slo_content.scan(%r{<section\b[^>]*>(.*?)</section>}m).flatten.to_h do |html|
+      [html[%r{<h2[^>]*>\s*(.*?)\s*</h2>}m, 1], html]
+    end
+  end
+
+  def slo_section(name)
+    slo_sections.fetch(name) { raise "no SLO section #{name} in #{slo_sections.keys.inspect}" }
+  end
+
+  # The text of the <dd> after the <dt> with this label, in one SLO section.
+  def slo_term(name, label)
+    slo_section(name)[%r{<dt[^>]*>\s*#{Regexp.escape(label)}\s*</dt>\s*<dd[^>]*>\s*(.*?)\s*</dd>}mi, 1] ||
+      raise("no #{label} in the #{name} section")
+  end
+
+  # SLI, error budget remaining, 1h and 6h burn rates of one SLO section.
+  def slo_figure_texts(name)
+    ['SLI', 'Error budget remaining', '1h burn rate', '6h burn rate'].map { |label| slo_term(name, label) }
+  end
+
+  def healthy_report_with(name, changes)
+    data = slo_fixture_data('slo-report-healthy.json')
+    data['slos'].find { |slo| slo['name'] == name }.merge!(changes)
+    data
+  end
+
+  context 'with the SLO definitions', requirement: 'the-slo-page-shows-each-defined-slo',
+                                      scenario: 'the-slo-page-shows-the-real-definitions' do
+    it 'has a section per SLO in file order with description, objective and window' do
+      publish_slos(report: 'slo-report-healthy.json')
+      descriptions = slo_fixture_data('slos.yaml').fetch('slos').to_h { |slo| [slo['name'], slo['description']] }
+
+      expect(slo_sections.keys).to eq(%w[availability latency_p95])
+      descriptions.each { |name, text| expect(slo_section(name)).to include(CGI.escapeHTML(text)) }
+      expect(slo_term('availability', 'Objective')).to eq('99.9%')
+      expect(slo_term('latency_p95', 'Objective')).to eq('300 ms p95')
+      expect(%w[availability latency_p95].map { |name| slo_term(name, 'Window') }).to eq(['28 days', '28 days'])
+    end
+  end
+
+  context 'with SLO report figures', requirement: 'the-slo-page-shows-the-report-s-figures' do
+    context 'with the healthy report', scenario: 'a-healthy-report-shows-every-figure' do
+      it 'shows every availability figure, the latency SLI, not applicable latency budget, and the report' do
+        publish_slos(report: 'slo-report-healthy.json')
+
+        expect(slo_figure_texts('availability')).to eq(['99.96%', '60%', '0.4', '0.5'])
+        expect(slo_figure_texts('latency_p95')).to eq(['170 ms'] + ([SpecHelpers::NOT_APPLICABLE] * 3))
+        expect(slo_content).to include('2026-12-05T10:02:18Z', 'greeter-http-prod')
+      end
+    end
+
+    context 'with the budget-exhausted report', scenario: 'an-exhausted-budget-is-shown-as-reported' do
+      it 'shows the negative budget and burn rates above 1 as reported' do
+        publish_slos(report: 'slo-report-budget-exhausted.json')
+
+        expect(slo_figure_texts('availability')).to eq(['99.8%', '-100%', '2.5', '1.8'])
+      end
+    end
+
+    context 'with an SLI needing three decimals', scenario: 'percentages-keep-up-to-three-decimals' do
+      it 'shows 99.996%' do
+        publish_slos(report: healthy_report_with('availability', 'sli' => 0.99996))
+        sli = slo_term('availability', 'SLI')
+
+        expect(sli).to eq('99.996%')
+        expect(sli).not_to eq('100%')
+        expect(sli).not_to eq('99.99%')
+      end
+    end
+
+    context 'with the captured null-figures report', scenario: 'null-figures-say-no-data-in-the-window' do
+      it 'says no data in the window for null availability figures and never shows 0' do
+        publish_slos(report: 'slo-report-null-figures.json')
+
+        expect(slo_figure_texts('availability')).to eq(['no data in the window'] * 4)
+        expect(slo_figure_texts('latency_p95')).to eq(['170 ms'] + ([SpecHelpers::NOT_APPLICABLE] * 3))
+        expect(slo_figure_texts('availability') + slo_figure_texts('latency_p95'))
+          .to all(satisfy { |text| !text.match?(/\A-?0(?:\.0+)?(?: ?%| ms)?\z/) })
+      end
+    end
+
+    context 'with latency budget figures in the report',
+            scenario: 'latency-budget-and-burn-rates-are-not-applicable-even-when-reported' do
+      it 'shows not applicable for the latency budget and burn rates, and no data for its null SLI' do
+        publish_slos(report: healthy_report_with('latency_p95', 'sli' => nil, 'budget_remaining' => 0.5,
+                                                                'burn_rate_1h' => 1.2, 'burn_rate_6h' => 0.8))
+
+        expect(slo_figure_texts('latency_p95'))
+          .to eq(['no data in the window'] + ([SpecHelpers::NOT_APPLICABLE] * 3))
+        expect(slo_section('latency_p95')).not_to include('50%', '1.2', '0.8')
+      end
+    end
+  end
+
+  context 'without an SLO report', requirement: 'the-slo-page-says-when-there-is-no-report' do
+    context 'with no report', scenario: 'no-report-shows-the-definitions-and-no-report-yet' do
+      it 'shows both definitions, no report yet for the report figures and no generated_at' do
+        publish_slos
+
+        expect(slo_sections.keys).to eq(%w[availability latency_p95])
+        expect(slo_figure_texts('availability')).to eq(['no report yet'] * 4)
+        expect(slo_figure_texts('latency_p95')).to eq(['no report yet'] + ([SpecHelpers::NOT_APPLICABLE] * 3))
+        expect(slo_content).not_to include('2026-12-05T10:02:18Z')
+      end
+    end
+
+    context 'with a not fetched record', scenario: 'a-pull-request-without-a-token-says-not-fetched' do
+      it 'says the SLO report is unavailable (not fetched) and shows both definitions' do
+        publish_slos(record: {})
+
+        expect(slo_content).to include('SLO report unavailable (not fetched)')
+        expect(slo_sections.keys).to eq(%w[availability latency_p95])
+      end
+    end
+
+    context 'with a report missing a defined SLO',
+            scenario: 'a-defined-slo-missing-from-the-report-says-no-report-yet' do
+      it 'shows the reported SLO and no report yet for the missing one' do
+        data = slo_fixture_data('slo-report-healthy.json')
+        data['slos'].reject! { |slo| slo['name'] == 'latency_p95' }
+
+        publish_slos(report: data)
+
+        expect(slo_figure_texts('availability')).to eq(['99.96%', '60%', '0.4', '0.5'])
+        expect(slo_figure_texts('latency_p95')).to eq(['no report yet'] + ([SpecHelpers::NOT_APPLICABLE] * 3))
+      end
+    end
+  end
+
+  context 'with the CloudWatch dashboard', requirement: 'the-slo-page-links-to-the-cloudwatch-dashboard',
+                                           scenario: 'the-dashboard-link-is-shown-with-and-without-a-report' do
+    it 'links the dashboard once, noopener noreferrer, with and without a report' do
+      [{ report: 'slo-report-healthy.json' }, {}].each do |files|
+        publish_slos(**files)
+        links = slo_content.scan(/<a\b[^>]*>/)
+
+        expect(links.size).to eq(1), files.inspect
+        expect(links.first).to include(%(href="#{SpecHelpers::SLO_DASHBOARD_URL}"), 'rel="noopener noreferrer"')
+      end
+    end
+  end
+
+  context 'with script text in SLO values', requirement: 'slo-values-render-escaped',
+                                            scenario: 'a-script-in-an-slo-value-is-escaped' do
+    it 'escapes it and keeps it out of every attribute' do
+      definitions = slo_fixture_data('slos.yaml')
+      definitions['slos'][0]['description'] = SpecHelpers::SCRIPT
+      report = slo_fixture_data('slo-report-healthy.json').merge('stack' => SpecHelpers::SCRIPT)
+
+      publish_slos(definitions: definitions, report: report)
+      html = page('slo.html')
+
+      expect(html).not_to include(SpecHelpers::SCRIPT)
+      expect(slo_content.gsub(/<[^>]*>/, '')).to include(SpecHelpers::ESCAPED_SCRIPT)
+      expect(slo_content.scan(/\s[a-z-]+="([^"]*)"/).flatten.grep(/script|alert/i)).to be_empty
     end
   end
 

@@ -63,6 +63,8 @@ fileignoreconfig:
   checksum: e24ac332e574e6cf999b2c92d9e47db19c9f39d5619e3254564dd9eb4f9155aa
 - filename: lib/greeter_docs/adapters/git_spec_source.rb
   checksum: bc78ec171ad7f47d30c5c1300625afb6a6ce2e1f0491bf09ce7e19b9ae8c6ee1
+- filename: lib/greeter_docs/adapters/file_slo_source.rb
+  checksum: 9811b8b9ef2bafc8f4f0f4683afa8870aadfcbe27d708be3f96aeb86336181b4
 - filename: lib/greeter_docs/adapters/markdown.rb
   checksum: 521b873a7147fe7a722c8494857d466a8af62d87681bff51770eb2aa5f8fc5a9
 - filename: lib/greeter_docs/adapters/site_assets.rb
@@ -73,6 +75,16 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
+- filename: lib/greeter_docs/adapters/slo_page.rb
+  checksum: 20a9eb1fba81acc1b5e6ab70b404b75b9d7e8a3ed4da3929fa7fe78e5fcdb3be
+- filename: lib/greeter_docs/slo_report_fetch.rb
+  checksum: 094cb06dad4074b1b371f204f4217baf4240058f6202321d060ffeb8babf9e95
+- filename: openspec/changes/add-slo-pages/design.md
+  checksum: 7545d26eb619981a5054367f4a770e5cc6c2cf9ab5e7d83f9429fce7db3801e9
+- filename: openspec/changes/add-slo-pages/tasks.md
+  checksum: 1024dbca73fdb490fc9a27e4634f6474909f63f665759f9a186f803bfe4a8b99
+- filename: openspec/changes/add-slo-pages/proposal.md
+  checksum: 4c2078d6e5d9c57415dd9366be10402e03f59fc2eb7be4f43c7f05357316d01a
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md
   checksum: 8ff0c084a1b6ab38e92b3002709e308a1f9772619ac3c2d4701451f1ab60e3c9
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-sources/spec.md
@@ -101,6 +113,8 @@ fileignoreconfig:
   checksum: d6605708b4d1d5510424ffc393815683d127c025e8482342b3bf29333190da0c
 - filename: spec/adapters/file_api_source_spec.rb
   checksum: 087be65ec17516e9d3d3a48cc3aebfd1671b4e9ac06d3892fcfb629c9354bc0b
+- filename: spec/bin/slo_report_fetch_spec.rb
+  checksum: 3c6caa38289f66952bee50bf4416a78cd6baa0ec0bb89a709a6180d4ea51e444
 - filename: spec/domain/coverage_rule_spec.rb
   checksum: 4b08dbad96fb84978197c32c593b55f7c3e5b48f673a3c0240cb0cb7ed14fdf3
 - filename: spec/domain/slug_spec.rb
