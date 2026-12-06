@@ -11,6 +11,9 @@ RSpec.describe 'GreeterDocs::Build' do
       @site = File.join(root, '_site')
       # What bin/fetch-sources leaves for the contract source: the captured matrix.
       write_contract_files(root)
+      # What the greeter-http clone holds for the SLO source: the captured
+      # slos.yaml, with no report (add-slo-pages).
+      write_slo_files(root)
       example.run
     end
   end
@@ -41,7 +44,7 @@ RSpec.describe 'GreeterDocs::Build' do
                                               }),
       diagram_source: adapters::FileDiagramSource.new(dir: File.join(SpecHelpers::ROOT, 'docs', 'diagrams')),
       contract_source: adapters::PactBrokerContractSource.new(workspace_root: root),
-      slo_source: adapters::NullSloSource.new,
+      slo_source: adapters::FileSloSource.new(workspace_root: root),
       publisher: adapters::ErbHtmlPublisher.new(templates_dir: File.join(SpecHelpers::ROOT, 'templates'),
                                                 output_dir: site),
       clock: -> { Time.utc(2026, 11, 21, 12, 0, 0) }
@@ -180,6 +183,19 @@ RSpec.describe 'GreeterDocs::Build' do
 
       expect(outcome.exit_code).to eq(0), outcome.lines.join("\n")
       expect(File.read(File.join(site, 'contracts.html'))).to include('c177381c6af2a84b0f69abba0cfa9db3d7dc7f38')
+    end
+  end
+
+  describe 'SLO source errors (add-slo-pages)' do
+    it 'fails on a wrong-schema SLO report, naming the file, and writes no site' do
+      cover_http_requirement
+      write_slo_files(root, report: 'slo-report-wrong-schema.json')
+
+      outcome = build
+
+      expect(outcome.exit_code).to eq(1)
+      expect(outcome.lines.join("\n")).to include('tmp/reports/greeter-http/slo-report.json')
+      expect(File).not_to exist(site)
     end
   end
 

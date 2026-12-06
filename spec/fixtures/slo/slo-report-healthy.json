@@ -1,0 +1,25 @@
+{
+  "schema": "greeterhq.slo-report.v1",
+  "generated_at": "2026-12-05T10:02:18Z",
+  "stack": "greeter-http-prod",
+  "slos": [
+    {
+      "name": "availability",
+      "objective": 0.999,
+      "window_days": 28,
+      "sli": 0.9996,
+      "budget_remaining": 0.6,
+      "burn_rate_1h": 0.4,
+      "burn_rate_6h": 0.5
+    },
+    {
+      "name": "latency_p95",
+      "objective": 300,
+      "window_days": 28,
+      "sli": 170.07274096581054,
+      "budget_remaining": null,
+      "burn_rate_1h": null,
+      "burn_rate_6h": null
+    }
+  ]
+}

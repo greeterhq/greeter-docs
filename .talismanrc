@@ -76,7 +76,7 @@ fileignoreconfig:
 - filename: openspec/changes/add-slo-pages/design.md
   checksum: 7545d26eb619981a5054367f4a770e5cc6c2cf9ab5e7d83f9429fce7db3801e9
 - filename: openspec/changes/add-slo-pages/tasks.md
-  checksum: 3f7beaaa9f279f26aab0ea1ac0fddf6c806e4ccdf73788096bfdfbd355324b8d
+  checksum: b930a87e50361b54f7b2c1275406d7a892cb23ddb2c9ce436a258c57c3403421
 - filename: openspec/changes/add-slo-pages/proposal.md
   checksum: 4c2078d6e5d9c57415dd9366be10402e03f59fc2eb7be4f43c7f05357316d01a
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md
@@ -107,6 +107,8 @@ fileignoreconfig:
   checksum: d6605708b4d1d5510424ffc393815683d127c025e8482342b3bf29333190da0c
 - filename: spec/adapters/file_api_source_spec.rb
   checksum: 087be65ec17516e9d3d3a48cc3aebfd1671b4e9ac06d3892fcfb629c9354bc0b
+- filename: spec/bin/slo_report_fetch_spec.rb
+  checksum: 3c6caa38289f66952bee50bf4416a78cd6baa0ec0bb89a709a6180d4ea51e444
 - filename: spec/domain/coverage_rule_spec.rb
   checksum: 4b08dbad96fb84978197c32c593b55f7c3e5b48f673a3c0240cb0cb7ed14fdf3
 - filename: spec/domain/slug_spec.rb

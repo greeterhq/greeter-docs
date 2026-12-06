@@ -3,6 +3,7 @@
 require 'fileutils'
 require 'json'
 require 'tmpdir'
+require 'yaml'
 
 # Shared helpers for fixtures, temp directories and in-memory domain models.
 # Domain constants are referenced only inside methods, so a missing
@@ -161,7 +162,10 @@ module SpecHelpers
   # deployed_traces is passed only when given, so models without prod smoke
   # traces are built exactly as before. contracts defaults to a "not fetched"
   # contract matrix (add-contract-matrix design D7).
-  def model(repos:, traces: [], ledgers: [], api: nil, adrs: [], diagrams: [], deployed_traces: [], contracts: nil)
+  # slos defaults to the in-memory definitions with no report (add-slo-pages
+  # design D3).
+  def model(repos:, traces: [], ledgers: [], api: nil, adrs: [], diagrams: [], deployed_traces: [], contracts: nil,
+            slos: nil)
     deployed = deployed_traces.empty? ? {} : { deployed_traces: deployed_traces.to_h { |t| [t.repo, t] } }
     domain::DocsModel.new(
       repos: repos,
@@ -169,7 +173,7 @@ module SpecHelpers
       traces: traces.to_h { |t| [t.repo, t] },
       ledgers: ledgers.to_h { |l| [l.environment, l] },
       api: api, adrs: adrs, diagrams: diagrams,
-      contracts: contracts || contract_matrix(state: :not_fetched), slos: :not_yet_available,
+      contracts: contracts || contract_matrix(state: :not_fetched), slos: slos || slo_view,
       built_at: Time.utc(2026, 11, 21, 12, 0, 0)
     )
   end
@@ -223,5 +227,92 @@ module SpecHelpers
       write_contract_files(root, matrix: matrix, record: record)
       contract_source(root).contracts
     end
+  end
+
+  # ---- SLOs (add-slo-pages) ----
+
+  SLO_DEFINITIONS = 'tmp/repos/greeter-http/docs/slos.yaml'
+  SLO_REPORT = 'tmp/reports/greeter-http/slo-report.json'
+  SLO_FETCH_RECORD = 'tmp/reports/greeter-http/fetch.json'
+  SLO_FETCH_SCHEMA = 'greeterhq.slo-report-fetch.v1'
+  SLO_DASHBOARD_URL = 'https://eu-west-2.console.aws.amazon.com/cloudwatch/home?region=eu-west-2' \
+                      '#dashboards/dashboard/greeter-http-prod-slo'
+  NOT_APPLICABLE = 'not applicable (latency has no error budget)'
+
+  def slo_fixture_text(name)
+    read_fixture('slo', name)
+  end
+
+  # A fixture under spec/fixtures/slo/, parsed, for examples that vary a copy.
+  def slo_fixture_data(name)
+    name.end_with?('.json') ? JSON.parse(slo_fixture_text(name)) : YAML.safe_load(slo_fixture_text(name))
+  end
+
+  # Writes what bin/fetch-sources leaves for the SLO source under <root>:
+  # - definitions: a fixture name under spec/fixtures/slo/, a Hash (written as
+  #   YAML), raw text, or nil for no slos.yaml;
+  # - report: a fixture name, a Hash (written as JSON), raw text, or nil for no
+  #   report;
+  # - record: nil for no fetch.json, or a Hash merged over a not_fetched record.
+  # Only paths inside root are written.
+  def write_slo_files(root, definitions: 'slos.yaml', report: nil, record: nil)
+    FileUtils.rm_rf(File.join(root, 'tmp', 'reports', 'greeter-http'))
+    write_slo_file(File.join(root, SLO_DEFINITIONS), definitions) { |data| YAML.dump(data) }
+    write_slo_file(File.join(root, SLO_REPORT), report) { |data| JSON.pretty_generate(data) }
+    return if record.nil?
+
+    write_json(File.join(root, SLO_FETCH_RECORD),
+               { 'schema' => SLO_FETCH_SCHEMA, 'state' => 'not_fetched' }.merge(record))
+  end
+
+  def write_slo_file(path, content)
+    case content
+    when nil then nil
+    when Hash then write_file(path, yield(content))
+    when /\A[\w.-]+\.(?:ya?ml|json)\z/ then write_file(path, slo_fixture_text(content))
+    else write_file(path, content)
+    end
+  end
+
+  # Yields the root of a temp workspace laid out by write_slo_files.
+  def with_slo_workspace(**files)
+    Dir.mktmpdir('greeter-docs-slo') do |root|
+      write_slo_files(root, **files)
+      yield root
+    end
+  end
+
+  def slo_source(root)
+    GreeterDocs::Adapters::FileSloSource.new(workspace_root: root)
+  end
+
+  # The SLO view read from a temp workspace through the real source.
+  def slos_from(**files)
+    with_slo_workspace(**files) { |root| slo_source(root).slos }
+  end
+
+  # ---- in-memory SLO builders ----
+
+  def slo_definition(name, objective:, unit: nil, percentile: nil, window_days: 28, description: "#{name} SLO")
+    domain::SloDefinition.new(name: name, description: description, objective: objective, unit: unit,
+                              percentile: percentile, window_days: window_days)
+  end
+
+  def default_slo_definitions
+    [slo_definition('availability', objective: 0.999),
+     slo_definition('latency_p95', objective: 300, unit: 'ms', percentile: 95)]
+  end
+
+  def slo_figures(sli: nil, budget_remaining: nil, burn_rate_1h: nil, burn_rate_6h: nil)
+    domain::SloFigures.new(sli: sli, budget_remaining: budget_remaining, burn_rate_1h: burn_rate_1h,
+                           burn_rate_6h: burn_rate_6h)
+  end
+
+  def slo_report(figures, generated_at: Time.utc(2026, 12, 5, 10, 2, 18), stack: 'greeter-http-prod')
+    domain::SloReport.new(generated_at: generated_at, stack: stack, figures: figures)
+  end
+
+  def slo_view(definitions: default_slo_definitions, report: nil, state: :no_report)
+    domain::SloView.build(definitions: definitions, report: report, state: state)
   end
 end
