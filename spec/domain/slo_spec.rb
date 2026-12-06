@@ -5,8 +5,8 @@ RSpec.describe 'GreeterDocs::Domain::SloView' do
           requirement: 'slo-report-figures-are-matched-to-definitions-by-name' do
     context 'with a report SLO that is not defined', scenario: 'a-report-slo-not-in-the-definitions-is-ignored' do
       it 'has one entry per definition, in definition order, and none for the extra report SLO' do
-        report = slo_report('availability' => slo_figures(sli: 0.9996), 'latency_p95' => slo_figures(sli: 170.0),
-                            'error_rate' => slo_figures(sli: 0.01))
+        report = slo_report({ 'availability' => slo_figures(sli: 0.9996), 'latency_p95' => slo_figures(sli: 170.0),
+                              'error_rate' => slo_figures(sli: 0.01) })
 
         view = slo_view(report: report, state: :reported)
 
@@ -23,7 +23,7 @@ RSpec.describe 'GreeterDocs::Domain::SloView' do
       it 'gives the reported SLO its figures and the missing one none' do
         figures = slo_figures(sli: 0.9996, budget_remaining: 0.6, burn_rate_1h: 0.4, burn_rate_6h: 0.5)
 
-        view = slo_view(report: slo_report('availability' => figures), state: :reported)
+        view = slo_view(report: slo_report({ 'availability' => figures }), state: :reported)
 
         expect(view.entries.map { |entry| [entry.definition.name, entry.figures] })
           .to eq([['availability', figures], ['latency_p95', nil]])
