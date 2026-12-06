@@ -31,11 +31,20 @@ scenario.
   a token the fetch fails, except on a pull request
   (`GITHUB_EVENT_NAME=pull_request`), where the Contracts page says "contract
   status unavailable (not fetched)".
+- Only if both succeeded, it downloads greeter-http's latest prod SLO report,
+  the `slo-report` artifact (one file, `slo-report.json`) of the latest
+  successful `main` run of greeter-http's `slo-report.yml` from a schedule or
+  `workflow_dispatch`, into `tmp/reports/greeter-http/`. It uses the same
+  `GH_TOKEN` and needs no new repo setting. No usable run, or an expired
+  artifact, downloads nothing; an artifact holding anything but
+  `slo-report.json` fails. Without a token on a pull request the SLO page says
+  "SLO report unavailable (not fetched)".
 - The RSpec suite, run with `RepoTraceFormatter`, writes greeter-docs' own trace
   to `tmp/traces/greeter-docs/repo-trace.json`.
 - `bin/build-docs` reads those files, the `ledger-prod` and `ledger-stage`
-  ledgers, greeter-http's `openapi.yaml` and ADRs, the contract matrix in
-  `tmp/contracts/`, and this repo's `docs/`, then writes `_site/`. It writes nothing when a source is invalid or a requirement
+  ledgers, greeter-http's `openapi.yaml`, ADRs and SLO definitions
+  (`docs/slos.yaml`), the contract matrix in `tmp/contracts/`, the SLO report
+  in `tmp/reports/greeter-http/`, and this repo's `docs/`, then writes `_site/`. It writes nothing when a source is invalid or a requirement
   is uncovered.
 
 The design is in `openspec/changes/add-live-docs/design.md` (until archived)

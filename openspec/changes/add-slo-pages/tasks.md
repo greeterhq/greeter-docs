@@ -19,29 +19,29 @@ All of group 1 is done with the spec/ guard open; no file under spec/ is edited 
 
 ## 2. Domain model
 
-- [ ] 2.1 Add `lib/greeter_docs/domain/slo.rb` (design D3) with no I/O, require it from `lib/greeter_docs.rb`, and update the `SloSource` port doc; verify `spec/domain/slo_spec.rb` passes
+- [x] 2.1 Add `lib/greeter_docs/domain/slo.rb` (design D3) with no I/O, require it from `lib/greeter_docs.rb`, and update the `SloSource` port doc; verify `spec/domain/slo_spec.rb` passes
 
 ## 3. SLO source
 
-- [ ] 3.1 Add `Adapters::FileSloSource` reading and validating `slos.yaml` (design D4); verify the definition examples in `spec/adapters/file_slo_source_spec.rb` pass
-- [ ] 3.2 Extend `FileSloSource` to read and validate `slo-report.json` and `fetch.json` (design D5); verify all of `spec/adapters/file_slo_source_spec.rb` passes
-- [ ] 3.3 Read `slos` through `attempt` in `Build#documents`, wire `FileSloSource.new(workspace_root: root)` in `bin/build-docs`, delete `lib/greeter_docs/adapters/null_slo_source.rb` and its require; verify `spec/build_spec.rb` passes and `grep -rn NullSloSource lib bin` is empty
+- [x] 3.1 Add `Adapters::FileSloSource` reading and validating `slos.yaml` (design D4); verify the definition examples in `spec/adapters/file_slo_source_spec.rb` pass
+- [x] 3.2 Extend `FileSloSource` to read and validate `slo-report.json` and `fetch.json` (design D5); verify all of `spec/adapters/file_slo_source_spec.rb` passes
+- [x] 3.3 Read `slos` through `attempt` in `Build#documents`, wire `FileSloSource.new(workspace_root: root)` in `bin/build-docs`, delete `lib/greeter_docs/adapters/null_slo_source.rb` and its require; verify `spec/build_spec.rb` passes and `grep -rn NullSloSource lib bin` is empty
 
 ## 4. Fetch step
 
-- [ ] 4.1 Add `GreeterDocs::SloReportFetch` (design D1, D2) with the token check, run and artifact checks, download, file-shape check and log-safe, redacted output; verify `spec/bin/slo_report_fetch_spec.rb` passes
-- [ ] 4.2 Call `SloReportFetch` from `bin/fetch-sources` after `ContractFetch`, only when both returned 0, exiting with the first non-zero status, and update the script's header comment; verify `spec/bin/contract_fetch_spec.rb` and `spec/bin/fetch_sources_spec.rb` pass
+- [x] 4.1 Add `GreeterDocs::SloReportFetch` (design D1, D2) with the token check, run and artifact checks, download, file-shape check and log-safe, redacted output; verify `spec/bin/slo_report_fetch_spec.rb` passes
+- [x] 4.2 Call `SloReportFetch` from `bin/fetch-sources` after `ContractFetch`, only when both returned 0, exiting with the first non-zero status, and update the script's header comment; verify `spec/bin/contract_fetch_spec.rb` and `spec/bin/fetch_sources_spec.rb` pass
 
 ## 5. SLO page
 
-- [ ] 5.1 Add `Adapters::SloPage` (design D8, D9, including `NO_BUDGET`) and `templates/slo.erb` (design D7), render `slo.html` from them in `ErbHtmlPublisher`, and remove `templates/placeholder.erb`; verify the SLO examples in `spec/adapters/erb_html_publisher_spec.rb` pass and `grep -rn placeholder lib templates` is empty
+- [x] 5.1 Add `Adapters::SloPage` (design D8, D9, including `NO_BUDGET`) and `templates/slo.erb` (design D7), render `slo.html` from them in `ErbHtmlPublisher`, and remove `templates/placeholder.erb`; verify the SLO examples in `spec/adapters/erb_html_publisher_spec.rb` pass and `grep -rn placeholder lib templates` is empty
 
 ## 6. Verify and docs
 
-- [ ] 6.1 Run `bundle exec rubocop` and `bundle exec rspec --format progress --format RepoTraceFormatter` with `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json`; verify both pass and the coverage-of-self example finds exactly one tagged example per scenario
-- [ ] 6.2 Run the "The published site has no broken internal links" example (`bundle exec rspec spec/adapters/erb_html_publisher_spec.rb`), whose fixture site now includes `slo.html` built from `spec/fixtures/slo/`; verify it passes, so lychee checks `slo.html` offline
-- [ ] 6.3 Update the README's list of sources (greeter-http `docs/slos.yaml` and the `slo-report` artifact, no new repo setting); verify the README names both
-- [ ] 6.4 Run `openspec validate add-slo-pages --strict`; verify it passes
+- [x] 6.1 Run `bundle exec rubocop` and `bundle exec rspec --format progress --format RepoTraceFormatter` with `REPO_TRACE_PATH=tmp/traces/greeter-docs/repo-trace.json`; verify both pass and the coverage-of-self example finds exactly one tagged example per scenario
+- [x] 6.2 Run the "The published site has no broken internal links" example (`bundle exec rspec spec/adapters/erb_html_publisher_spec.rb`), whose fixture site now includes `slo.html` built from `spec/fixtures/slo/`; verify it passes, so lychee checks `slo.html` offline
+- [x] 6.3 Update the README's list of sources (greeter-http `docs/slos.yaml` and the `slo-report` artifact, no new repo setting); verify the README names both
+- [x] 6.4 Run `openspec validate add-slo-pages --strict`; verify it passes
 
 ## Workflow follow-up
 

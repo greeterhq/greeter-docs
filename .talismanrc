@@ -63,6 +63,8 @@ fileignoreconfig:
   checksum: e24ac332e574e6cf999b2c92d9e47db19c9f39d5619e3254564dd9eb4f9155aa
 - filename: lib/greeter_docs/adapters/git_spec_source.rb
   checksum: bc78ec171ad7f47d30c5c1300625afb6a6ce2e1f0491bf09ce7e19b9ae8c6ee1
+- filename: lib/greeter_docs/adapters/file_slo_source.rb
+  checksum: 9811b8b9ef2bafc8f4f0f4683afa8870aadfcbe27d708be3f96aeb86336181b4
 - filename: lib/greeter_docs/adapters/markdown.rb
   checksum: 521b873a7147fe7a722c8494857d466a8af62d87681bff51770eb2aa5f8fc5a9
 - filename: lib/greeter_docs/adapters/site_assets.rb
@@ -73,10 +75,14 @@ fileignoreconfig:
   checksum: a165788ece9a83f5920cbd4dfbd0688654d8bf8fed0c94c046920b8791325360
 - filename: lib/greeter_docs/domain/coverage_rule.rb
   checksum: 57292018fa377f16d54e957d562d591b6141c0d835e2fcfead6147f68629de8e
+- filename: lib/greeter_docs/adapters/slo_page.rb
+  checksum: 20a9eb1fba81acc1b5e6ab70b404b75b9d7e8a3ed4da3929fa7fe78e5fcdb3be
+- filename: lib/greeter_docs/slo_report_fetch.rb
+  checksum: 094cb06dad4074b1b371f204f4217baf4240058f6202321d060ffeb8babf9e95
 - filename: openspec/changes/add-slo-pages/design.md
   checksum: 7545d26eb619981a5054367f4a770e5cc6c2cf9ab5e7d83f9429fce7db3801e9
 - filename: openspec/changes/add-slo-pages/tasks.md
-  checksum: b930a87e50361b54f7b2c1275406d7a892cb23ddb2c9ce436a258c57c3403421
+  checksum: 1024dbca73fdb490fc9a27e4634f6474909f63f665759f9a186f803bfe4a8b99
 - filename: openspec/changes/add-slo-pages/proposal.md
   checksum: 4c2078d6e5d9c57415dd9366be10402e03f59fc2eb7be4f43c7f05357316d01a
 - filename: openspec/changes/archive/2026-12-02-add-contract-matrix/specs/docs-site/spec.md

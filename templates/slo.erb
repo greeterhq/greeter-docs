@@ -1,0 +1,22 @@
+<h1>SLOs</h1>
+<p>greeter-http's service level objectives, from its <code>docs/slos.yaml</code>, with the figures of its latest weekly prod SLO report.</p>
+<%- if view.state == :reported -%>
+<p>Report generated <%= h(generated_at) %> (UTC) for stack <%= h(view.stack) %>.</p>
+<%- elsif view.state == :not_fetched -%>
+<p><%= h(not_fetched_text) %></p>
+<%- else -%>
+<p>No SLO report has been downloaded yet.</p>
+<%- end -%>
+<p><a href="<%= h(dashboard_url) %>" rel="noopener noreferrer">Open the CloudWatch dashboard</a></p>
+<%- sections.each do |(name, description, terms)| -%>
+<section>
+<h2><%= h(name) %></h2>
+<p><%= h(description) %></p>
+<dl>
+<%- terms.each do |(label, text)| -%>
+<dt><%= h(label) %></dt>
+<dd><%= h(text) %></dd>
+<%- end -%>
+</dl>
+</section>
+<%- end -%>
