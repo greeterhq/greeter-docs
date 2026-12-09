@@ -11,4 +11,4 @@
 
 ## 3. Verify
 
-- [ ] 3.1 After the main docs run, the live `wave-1-review.html` README row links `https://github.com/greeterhq/.github/pull/1`.
+- [x] 3.1 After the main docs run, the live `wave-1-review.html` README row links `https://github.com/greeterhq/.github/pull/1`.

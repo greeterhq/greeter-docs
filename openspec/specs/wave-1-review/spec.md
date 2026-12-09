@@ -83,7 +83,7 @@ The source SHALL read `docs/wave-1-evidence.yaml` as plain YAML with `schema` `g
 
 #### Scenario: The exit criteria table renders every row
 - **WHEN** the site is published with the real evidence file
-- **THEN** `wave-1-review.html` has a table of 11 rows in file order, each with a Check cell and an Evidence cell, and the `README` row's evidence reads `pending`
+- **THEN** `wave-1-review.html` has a table of 11 rows in file order, each with a Check cell and an Evidence cell, and the `README` row's evidence is a link to `https://github.com/greeterhq/.github/pull/1`
 
 #### Scenario: Evidence links carry noopener noreferrer
 - **WHEN** the site is published with the real evidence file
