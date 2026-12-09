@@ -211,4 +211,16 @@ fileignoreconfig:
   checksum: 0d7d47fa54dcc0bd53badb1a122b2cdb64ab0c2a7b0f98dff973958e0c4e1576
 - filename: openspec/changes/add-dependency-scanning/design.md
   checksum: 9d492e0b0d9a2ea6cafb8c354a3beeb113d6f763f182c9b8347159a230b1df9c
+- filename: spec/bin/check_action_pins_spec.rb
+  checksum: 49489c6f3e91e43e5e8e1d456e146aa112290e6d59a3fa12dc5cf5ec907ac0a5
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/fixtures/action_pins/major_tag.yml
+  checksum: e74a1be34f804ef5e3a59110c3c13d877481168dc5638fb71216380ea92b660a
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/security/advisory_scan_spec.rb
+  checksum: 32a241c5b0a0ec0d6ad09991db07f695d4a644f54361aebaf808a9dcd9ec6516
+- filename: spec/workflows/security_ci_spec.rb
+  checksum: c96dde9693a04251d2acdf1f886a1d32aa4040ebb220ac2ccce0f313e742acae
 version: ""

@@ -106,8 +106,9 @@ RSpec.describe '.github/workflows/docs.yml' do
   context 'with the deploy job',
           requirement: 'the-deploy-job-publishes-to-github-pages-except-for-pull-requests' do
     context 'when declared', scenario: 'deploy-job-is-declared' do
-      it 'needs build, skips pull requests, uses github-pages and deploy-pages with pages and id-token write' do
-        expect(deploy['needs']).to eq('build')
+      it 'needs build and security, skips pull requests, uses github-pages and deploy-pages with pages and ' \
+         'id-token write' do
+        expect(deploy['needs']).to eq(%w[build security])
         expect(deploy['if']).to eq("github.event_name != 'pull_request'")
         expect(deploy['environment']).to eq('name' => 'github-pages',
                                             'url' => '${{ steps.deployment.outputs.page_url }}')
@@ -118,13 +119,13 @@ RSpec.describe '.github/workflows/docs.yml' do
 
     context 'when a pull request build fails',
             scenario: 'a-pull-request-with-an-uncovered-requirement-fails-before-merge' do
-      it 'runs the build gate on pull requests and never deploys them' do
+      it 'runs the build gate on pull requests and never deploys them, since deploy needs build and security' do
         build_docs = step_running('bin/build-docs')
 
         expect(triggers).to include('pull_request')
         expect(build).not_to include('if')
         expect(build_docs).not_to include('if', 'continue-on-error')
-        expect(deploy['needs']).to eq('build')
+        expect(deploy['needs']).to eq(%w[build security])
         expect(deploy['if']).to include("github.event_name != 'pull_request'")
       end
     end
