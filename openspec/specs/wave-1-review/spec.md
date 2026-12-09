@@ -1,7 +1,7 @@
 # wave-1-review Specification
 
 ## Purpose
-TBD - created by archiving change add-wave-1-review. Update Purpose after archive.
+Publishes the Wave 1 review page: an exit criteria table that links each Wave 1 check to its evidence, and a release note with one row per archived OpenSpec change in the five greeterHQ repos.
 
 ## Requirements
 
