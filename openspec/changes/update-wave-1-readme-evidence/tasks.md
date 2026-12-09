@@ -7,7 +7,7 @@
 
 ## 2. Evidence data
 
-- [ ] 2.1 Replace the README row's `pending` text in `docs/wave-1-evidence.yaml` with the PR #1 link; `bundle exec rspec` and `bundle exec rubocop` pass.
+- [x] 2.1 Replace the README row's `pending` text in `docs/wave-1-evidence.yaml` with the PR #1 link; `bundle exec rspec` and `bundle exec rubocop` pass.
 
 ## 3. Verify
 

@@ -75,4 +75,5 @@ rows:
     area: README
     check: "The organisation profile's roadmap rows are done, with links to the docs site."
     evidence:
-      - text: "pending"
+      - label: "profile README update (.github PR #1)"
+        url: https://github.com/greeterhq/.github/pull/1
