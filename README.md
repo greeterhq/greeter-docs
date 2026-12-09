@@ -52,7 +52,7 @@ and the decisions in `docs/adr/`.
 
 ## Run it locally
 
-Ruby 3.3.13 (`.ruby-version`), with `gh` signed in to an account that can read
+Ruby 3.3.14 (`.ruby-version`), with `gh` signed in to an account that can read
 the producer repos and their Actions artifacts.
 
 ```sh
