@@ -40,6 +40,11 @@ RSpec/DescribeClass:
     - 'spec/adapters/file_adr_and_diagram_source_spec.rb'
     - 'spec/adapters/input_limits_spec.rb'
     - 'spec/support/repo_trace_formatter_spec.rb'
+    # add-dependency-scanning: a script, a tool run, and two workflow files.
+    - 'spec/bin/check_action_pins_spec.rb'
+    - 'spec/security/advisory_scan_spec.rb'
+    - 'spec/workflows/dependabot_config_spec.rb'
+    - 'spec/workflows/security_ci_spec.rb'
 
 # Each OpenSpec scenario is verified by exactly one example, so an example
 # asserts the scenario's whole THEN.
