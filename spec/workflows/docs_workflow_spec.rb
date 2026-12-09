@@ -91,7 +91,7 @@ RSpec.describe '.github/workflows/docs.yml' do
       ordered = [step_running('bin/fetch-sources'), rspec, step_running('bin/build-docs'), lychee, upload]
 
       expect(setup_ruby.dig('with', 'ruby-version')).to eq('3.3')
-      expect(text).to include("The repo's .ruby-version (3.3.13) remains")
+      expect(text).to include("The repo's .ruby-version (3.3.14) remains")
       expect(rspec['run']).to include('--format RepoTraceFormatter')
       expect(rspec['env']).to include('REPO_TRACE_PATH' => 'tmp/traces/greeter-docs/repo-trace.json')
       expect(lychee['run'].strip).to eq('lychee --offline --no-progress _site')

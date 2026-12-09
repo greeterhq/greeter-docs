@@ -35,7 +35,7 @@ context: |
     tagged with its requirement and scenario slugs.
   - Sources are read-only. This repo never writes to, or opens PRs against,
     another repo.
-  - Ruby 3.3.13, frozen_string_literal on every file, RuboCop clean. TDD: failing
+  - Ruby 3.3.14, frozen_string_literal on every file, RuboCop clean. TDD: failing
     test committed before the implementation.
 
 rules:
