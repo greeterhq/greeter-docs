@@ -34,7 +34,8 @@ RSpec.describe 'GreeterDocs::Adapters::FileEvidenceSource' do
         expect(rows.map(&:check)).to eq(Wave1Expectations::CHECKS)
         expect(rows.map { |row| row.items.size }).to all(be >= 1)
         expect(rows.map { |row| row.items.grep(domain::EvidenceLink).size }).to eq(Wave1Expectations::LINK_COUNTS)
-        expect(rows.last.items).to eq([domain::EvidenceText.new(text: 'pending')])
+        expect(rows.last.items).to eq([domain::EvidenceLink.new(label: Wave1Expectations::README_LABEL,
+                                                                url: Wave1Expectations::README_PR)])
       end
     end
 

@@ -81,7 +81,8 @@ RSpec.describe 'GreeterDocs::Adapters::ErbHtmlPublisher' do
         expect(exit_rows.map { |cells| text(cells[0]) }).to eq(Wave1Expectations::AREAS)
         expect(exit_rows.map { |cells| text(cells[1]) }).to eq(Wave1Expectations::CHECKS)
         expect(exit_rows.map { |cells| text(cells[2]) }).to all(satisfy { |evidence| !evidence.empty? })
-        expect(text(exit_rows.last[2])).to eq('pending')
+        expect(text(exit_rows.last[2])).to eq(Wave1Expectations::README_LABEL)
+        expect(exit_rows.last[2]).to include(%(href="#{Wave1Expectations::README_PR}"))
       end
     end
 
