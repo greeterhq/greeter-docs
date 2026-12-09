@@ -223,4 +223,6 @@ fileignoreconfig:
   checksum: c96dde9693a04251d2acdf1f886a1d32aa4040ebb220ac2ccce0f313e742acae
 - filename: openspec/changes/add-dependency-scanning/tasks.md
   checksum: 5bcb86899420486c4305d59d11fa06d09f7f8cd1582e9a33c7218dd97e3c82a7
+- filename: openspec/specs/dependency-scanning/spec.md
+  checksum: 50cd92e302c1ad62af5a5e0f7f194f7c5c4dcfc9344600b18e47d45cb846fc22
 version: ""
