@@ -21,8 +21,12 @@ module Wave1Expectations
     "The organisation profile's roadmap rows are done, with links to the docs site."
   ].freeze
 
-  # Evidence links per row (the Telemetry, Process and README rows have none).
-  LINK_COUNTS = [2, 4, 2, 1, 1, 2, 0, 1, 1, 0, 0].freeze
+  # Evidence links per row (the Telemetry and Process rows have none).
+  LINK_COUNTS = [2, 4, 2, 1, 1, 2, 0, 1, 1, 0, 1].freeze
+
+  # The README row's evidence (update-wave-1-readme-evidence).
+  README_LABEL = 'profile README update (.github PR #1)'
+  README_PR = 'https://github.com/greeterhq/.github/pull/1'
 
   RECORD_RUN = 'https://github.com/greeterhq/greeter-acceptance/actions/runs/48322849082'
   LEDGER_PROD = 'https://github.com/greeterhq/greeter-acceptance/blob/ledger-prod/LEDGER.md'

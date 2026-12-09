@@ -2,8 +2,8 @@
 
 ## 1. Red tests
 
-- [ ] 1.1 Update `spec/support/wave_1_expectations.rb` (README row has 1 link; add `README_LABEL` and `README_PR`), `spec/adapters/file_evidence_source_spec.rb` and `spec/adapters/wave_1_page_spec.rb` so the README row's evidence is the PR link.
-- [ ] 1.2 Run `bundle exec rspec`; confirm exactly 3 examples fail, all on the README row.
+- [x] 1.1 Update `spec/support/wave_1_expectations.rb` (README row has 1 link; add `README_LABEL` and `README_PR`), `spec/adapters/file_evidence_source_spec.rb` and `spec/adapters/wave_1_page_spec.rb` so the README row's evidence is the PR link.
+- [x] 1.2 Run `bundle exec rspec`; confirm exactly 3 examples fail, all on the README row.
 
 ## 2. Evidence data
 
