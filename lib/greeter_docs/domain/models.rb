@@ -34,10 +34,27 @@ module GreeterDocs
 
     # traces and deployed_traces map a repo name to its Trace. deployed_traces
     # holds prod smoke traces (design D12) and defaults to none.
+    # One archived OpenSpec change: date is `yyyy-mm-dd`, folder is
+    # `<date>-<name>`, proposal is the raw proposal.md text.
+    ArchivedChange = Data.define(:repo, :folder, :date, :name, :proposal)
+
+    # What the ArchiveSource port returns: every repo read (including those with
+    # no archived change), the valid changes, and one warning per skipped entry.
+    ArchiveListing = Data.define(:repos, :changes, :warnings)
+
+    # A row of docs/wave-1-evidence.yaml; items are EvidenceLink or EvidenceText.
+    EvidenceRow = Data.define(:id, :area, :check, :items)
+    EvidenceLink = Data.define(:label, :url)
+    EvidenceText = Data.define(:text)
+
+    # traces and deployed_traces map a repo name to its Trace. deployed_traces
+    # holds prod smoke traces (design D12) and defaults to none. evidence and
+    # release_note feed the Wave 1 review page and default to empty.
     DocsModel = Data.define(:repos, :traces, :deployed_traces, :ledgers, :api, :adrs, :diagrams, :contracts, :slos,
-                            :built_at) do
-      def initialize(deployed_traces: {}, **members)
-        super
+                            :evidence, :release_note, :built_at) do
+      def initialize(deployed_traces: {}, evidence: [], release_note: nil, **members)
+        super(deployed_traces: deployed_traces, evidence: evidence,
+              release_note: release_note || ReleaseNote.new(rows: []), **members)
       end
     end
   end

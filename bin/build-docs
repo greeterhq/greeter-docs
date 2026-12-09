@@ -17,6 +17,10 @@ commit, = Open3.capture2('git', '-C', http_dir, 'rev-parse', 'HEAD', err: File::
 commit = commit.to_s.strip
 commit = nil unless commit.match?(/\A[0-9a-f]{40}\z/)
 
+# Every repo's archived changes: the producers' shallow clones and this checkout.
+archive_roots = GreeterDocs::FetchSources::PRODUCERS.to_h { |name| [name, File.join(repos_dir, name)] }
+archive_roots['greeter-docs'] = root
+
 outcome = GreeterDocs::Build.new(
   spec_source: adapters::GitSpecSource.new(clones_root: repos_dir, workspace_root: root,
                                            producers: GreeterDocs::FetchSources::PRODUCERS),
@@ -29,6 +33,8 @@ outcome = GreeterDocs::Build.new(
   diagram_source: adapters::FileDiagramSource.new(dir: File.join(root, 'docs', 'diagrams')),
   contract_source: adapters::PactBrokerContractSource.new(workspace_root: root),
   slo_source: adapters::FileSloSource.new(workspace_root: root),
+  archive_source: adapters::FileArchiveSource.new(roots: archive_roots),
+  evidence_source: adapters::FileEvidenceSource.new(workspace_root: root),
   publisher: adapters::ErbHtmlPublisher.new(templates_dir: File.join(root, 'templates'),
                                             output_dir: File.join(root, '_site')),
   clock: -> { Time.now }

@@ -27,7 +27,7 @@ module GreeterDocs
         publish_traceability
         publish_api
         publish_adrs
-        publish_architecture_contracts_and_slos
+        publish_architecture_contracts_slos_and_review
       end
 
       # A CI run link for greeter-acceptance, only for an all-digit run ID.
@@ -83,11 +83,13 @@ module GreeterDocs
         end
       end
 
-      def publish_architecture_contracts_and_slos
+      def publish_architecture_contracts_slos_and_review
         page('architecture.html', 'architecture', 'Architecture',
              scripts: ['assets/architecture.js'], diagrams: @model.diagrams)
         page('contracts.html', 'contracts', 'Contracts', **ContractsPage.locals(@model.contracts))
         page('slo.html', 'slo', 'SLOs', **SloPage.locals(@model.slos))
+        page('wave-1-review.html', 'wave_1_review', 'Wave 1 review', evidence: @model.evidence,
+                                                                     release_rows: @model.release_note.rows)
       end
 
       # Per [requirement, scenario]: failed if any result failed, passed if any

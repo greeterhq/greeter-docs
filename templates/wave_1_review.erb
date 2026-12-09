@@ -1,0 +1,52 @@
+<h1>Wave 1 review</h1>
+<h2>Exit criteria</h2>
+<p>Each Wave 1 exit criterion, the check that decides it, and where the evidence is.</p>
+<table id="exit-criteria">
+<thead><tr><th>Area</th><th>Check</th><th>Evidence</th></tr></thead>
+<tbody>
+<%- evidence.each do |row| -%>
+<tr>
+<td><%= h(row.area) %></td>
+<td><%= h(row.check) %></td>
+<td>
+<ul>
+<%- row.items.each do |item| -%>
+<%- if item.respond_to?(:url) -%>
+<%- if item.url.to_s.start_with?('https://') -%>
+<li><a href="<%= h(item.url) %>" rel="noopener noreferrer"><%= h(item.label) %></a></li>
+<%- else -%>
+<li><%= h(item.label) %></li>
+<%- end -%>
+<%- else -%>
+<li><%= h(item.text) %></li>
+<%- end -%>
+<%- end -%>
+</ul>
+</td>
+</tr>
+<%- end -%>
+</tbody>
+</table>
+<h2 id="release-note-heading">Wave 1 release note</h2>
+<p>Every archived OpenSpec change in greeter-core, greeter-cli, greeter-http, greeter-acceptance and greeter-docs, by date and then repo.</p>
+<table id="release-note">
+<thead><tr><th>Date</th><th>Repo</th><th>Change</th><th>Why</th><th>Archive</th></tr></thead>
+<tbody>
+<%- release_rows.each do |row| -%>
+<%- if row.none? -%>
+<tr>
+<td><%= h(row.repo) %></td>
+<td colspan="4">none</td>
+</tr>
+<%- else -%>
+<tr>
+<td><%= h(row.date) %></td>
+<td><%= h(row.repo) %></td>
+<td><%= h(row.name) %></td>
+<td><%= h(row.why) %></td>
+<td><%- if row.url -%><a href="<%= h(row.url) %>" rel="noopener noreferrer">Archive folder</a><%- end -%></td>
+</tr>
+<%- end -%>
+<%- end -%>
+</tbody>
+</table>

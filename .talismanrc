@@ -1,4 +1,10 @@
 fileignoreconfig:
+- filename: lib/greeter_docs/adapters/file_evidence_source.rb
+  checksum: 764a34f770ad4a909024ce1561fd6ec84d96d67bd38659e93b045f70a73730bf
+- filename: lib/greeter_docs/adapters/file_archive_source.rb
+  checksum: 4cc5fd18909c18f2960dc8e3304e3ef1eef4711e2d8aedf6adec5b84f2f3bd82
+- filename: docs/wave-1-evidence.yaml
+  checksum: f4714cf57496a802076bb5d437875ab762b6f05586454bd3068d8e23a6829822
 - filename: .github/workflows/docs.yml
   checksum: 0f794b07847ab369f56af0b1e9b7663287f795fdf2796e1cc1e2ef3ea7ca5e7d
 - filename: .kiro/prompts/opsx-continue.prompt.md
@@ -225,4 +231,16 @@ fileignoreconfig:
   checksum: 5bcb86899420486c4305d59d11fa06d09f7f8cd1582e9a33c7218dd97e3c82a7
 - filename: openspec/specs/dependency-scanning/spec.md
   checksum: 50cd92e302c1ad62af5a5e0f7f194f7c5c4dcfc9344600b18e47d45cb846fc22
+- filename: openspec/changes/add-wave-1-review/design.md
+  checksum: 20ba3aa3c872558fd97d7bcf12a6906b56ac911cc4a7d8ba1da89ce06272d7a7
+- filename: spec/wave_1_build_spec.rb
+  checksum: 436889e1784ab4322bffe5adb6983b17443e24fb9b693962bc17c00d98b9009f
+- filename: spec/fixtures/archives/README.txt
+  checksum: 3efae852c76b78d442c9eb22394a14a4212bee07e125e4158575ed5ed487e38e
+- filename: spec/fixtures/archives/repos/greeter-alpha/openspec/changes/archive/2026-01-02-add-gadget/proposal.md
+  checksum: eab68873e69d9ccfa68e35d0eb2b47c083e159b2fd8d6a6afc5e9e05caf9d8ac
+- filename: spec/support/wave_1_expectations.rb
+  checksum: ef87ee63259b13ba1a746346d68f91bfdf11ccb6878c08d98c86994411c87704
+- filename: spec/fixtures/archives/repos/greeter-alpha/openspec/changes/archive/2026-13-40-bad-date/proposal.md
+  checksum: 86453b31b91477b24d19241700b6bb6bc10a5f421a503dc5b984fc35641c1570
 version: ""

@@ -9,9 +9,10 @@ module GreeterDocs
 
     PORTS = %i[spec_source trace_source ledger_source api_source adr_source diagram_source contract_source
                slo_source publisher].freeze
-    # Optional: the prod smoke trace source (design D12). Without it the model
-    # has no deployed traces.
-    OPTIONAL_PORTS = %i[deployed_trace_source].freeze
+    # Optional: the prod smoke trace source (design D12), and the archive and
+    # evidence sources of the Wave 1 review page. Without them the model has no
+    # deployed traces, no release note rows and no evidence rows.
+    OPTIONAL_PORTS = %i[deployed_trace_source archive_source evidence_source].freeze
     ENVIRONMENTS = %w[prod stage].freeze
 
     # Takes each port listed in PORTS, any in OPTIONAL_PORTS, plus clock: (a
@@ -28,23 +29,39 @@ module GreeterDocs
 
     def call
       errors = []
-      model = gather(errors)
+      warnings = []
+      model = gather(errors, warnings)
       return failure(errors) if errors.any?
 
       violations = Domain::CoverageRule.new.violations(model)
       return failure(violations.map(&:to_s)) if violations.any?
 
       @ports.fetch(:publisher).publish(model)
-      Result.new(exit_code: 0, lines: [])
+      Result.new(exit_code: 0, lines: warnings.map { |line| LogSafe.line(line) })
     end
 
     private
 
-    def gather(errors)
+    def gather(errors, warnings)
       repos = attempt(errors, []) { port(:spec_source).repos }
       Domain::DocsModel.new(repos: repos, traces: traces(repos, errors, :trace_source),
                             deployed_traces: traces(repos, errors, :deployed_trace_source),
-                            ledgers: ledgers(errors), **documents(errors), built_at: @clock.call)
+                            ledgers: ledgers(errors), **documents(errors), **review_data(errors, warnings),
+                            built_at: @clock.call)
+    end
+
+    # The Wave 1 review page's data; each part is empty when its port is absent.
+    # Archive warnings are returned, not raised, so they never fail the build.
+    def review_data(errors, warnings)
+      listing = optional(:archive_source, errors, &:archives)
+      warnings.concat(listing.warnings) if listing
+      { release_note: (Domain::ReleaseNote.build(listing) if listing),
+        evidence: optional(:evidence_source, errors, &:evidence) || [] }
+    end
+
+    def optional(name, errors, &)
+      source = @ports[name]
+      attempt(errors) { yield source } if source
     end
 
     def documents(errors)
