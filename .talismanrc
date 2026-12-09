@@ -1,4 +1,10 @@
 fileignoreconfig:
+- filename: lib/greeter_docs/adapters/file_evidence_source.rb
+  checksum: 764a34f770ad4a909024ce1561fd6ec84d96d67bd38659e93b045f70a73730bf
+- filename: lib/greeter_docs/adapters/file_archive_source.rb
+  checksum: 4cc5fd18909c18f2960dc8e3304e3ef1eef4711e2d8aedf6adec5b84f2f3bd82
+- filename: docs/wave-1-evidence.yaml
+  checksum: f4714cf57496a802076bb5d437875ab762b6f05586454bd3068d8e23a6829822
 - filename: .github/workflows/docs.yml
   checksum: 0f794b07847ab369f56af0b1e9b7663287f795fdf2796e1cc1e2ef3ea7ca5e7d
 - filename: .kiro/prompts/opsx-continue.prompt.md

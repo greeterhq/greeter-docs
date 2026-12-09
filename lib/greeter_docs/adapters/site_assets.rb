@@ -13,7 +13,7 @@ module GreeterDocs
 
       NAV = [%w[index.html Home], %w[traceability.html Traceability], %w[api.html API],
              %w[architecture.html Architecture], %w[adr/index.html ADRs], %w[contracts.html Contracts],
-             %w[slo.html SLOs]].freeze
+             %w[slo.html SLOs], ['wave-1-review.html', 'Wave 1 review']].freeze
 
       FILES = {
         'assets/architecture.js' => <<~JS,

@@ -46,6 +46,11 @@ scenario.
   (`docs/slos.yaml`), the contract matrix in `tmp/contracts/`, the SLO report
   in `tmp/reports/greeter-http/`, and this repo's `docs/`, then writes `_site/`. It writes nothing when a source is invalid or a requirement
   is uncovered.
+- The Wave 1 review page (`wave-1-review.html`) shows the exit criteria from
+  `docs/wave-1-evidence.yaml` and a release note built from every repo's
+  `openspec/changes/archive/<yyyy-mm-dd>-<name>/proposal.md`, read from the same
+  clones (and this checkout). An archive folder with a malformed name is skipped
+  with a warning.
 
 The design is in `openspec/changes/add-live-docs/design.md` (until archived)
 and the decisions in `docs/adr/`.

@@ -1,0 +1,78 @@
+schema: greeterhq.wave-1-evidence.v1
+rows:
+  - id: acceptance-one-suite
+    area: Acceptance
+    check: "One feature set runs against CLI and HTTP. Counting shows n/a on CLI."
+    evidence:
+      - label: "LEDGER.md (prod)"
+        url: https://github.com/greeterhq/greeter-acceptance/blob/ledger-prod/LEDGER.md
+      - label: "LEDGER.md (stage)"
+        url: https://github.com/greeterhq/greeter-acceptance/blob/ledger-stage/LEDGER.md
+  - id: acceptance-gate-refuses-a-failing-candidate
+    area: Acceptance
+    check: "The shared suite gates the CLI release and the HTTP dev-to-prod promotion. A failing candidate is refused."
+    evidence:
+      - label: "cli v0.1.11 refused"
+        url: https://github.com/greeterhq/greeter-cli/actions/runs/43421386538
+      - label: "cli v0.1.12 passed"
+        url: https://github.com/greeterhq/greeter-cli/actions/runs/43426760661
+      - label: "http refused, prod skipped"
+        url: https://github.com/greeterhq/greeter-http/actions/runs/43767011838
+      - label: "http passed"
+        url: https://github.com/greeterhq/greeter-http/actions/runs/43720192453
+  - id: acceptance-releases-recorded-automatically
+    area: Acceptance
+    check: "Releases are recorded on the ledgers automatically, and only the ledger writer can change them."
+    evidence:
+      - label: "record run, suite v1.0.0"
+        url: https://github.com/greeterhq/greeter-acceptance/actions/runs/48322849082
+      - label: "cli v0.1.13 announce to both ledgers"
+        url: https://github.com/greeterhq/greeter-cli/actions/runs/48383554403
+      - text: "only greeterhq-ledger-writer can push to the ledger branches (ledger-writers ruleset)"
+  - id: docs-every-requirement-has-a-passing-scenario
+    area: Docs
+    check: "Every requirement in every repo has a passing scenario on main, or the docs build fails and names it."
+    evidence:
+      - label: "Docs site"
+        url: https://greeterhq.github.io/greeter-docs/
+  - id: docs-openapi-adrs-and-c4
+    area: Docs
+    check: "OpenAPI validated against every Rack response; breaking changes blocked; ADRs and C4 diagrams published."
+    evidence:
+      - label: "Docs site"
+        url: https://greeterhq.github.io/greeter-docs/
+  - id: contracts
+    area: Contracts
+    check: "can-i-deploy gates dev and prod; renaming count fails verification."
+    evidence:
+      - label: "count rename fails Contract Test"
+        url: https://github.com/greeterhq/greeter-http/actions/runs/46716496424
+      - label: "Contracts page"
+        url: https://greeterhq.github.io/greeter-docs/contracts.html
+  - id: telemetry
+    area: Telemetry
+    check: "greeting.create span with outcome and core version; no raw names."
+    evidence:
+      - text: "greeting.create span specs in greeter-http; span viewed in X-Ray Transaction Search"
+  - id: slos
+    area: SLOs
+    check: "99.9% over 28 days and p95 < 300 ms defined once in docs/slos.yaml; burn-rate alarms live; k6 breach restores dev."
+    evidence:
+      - label: "k6 breach restored dev"
+        url: https://github.com/greeterhq/greeter-http/actions/runs/47518564448
+  - id: security
+    area: Security
+    check: "ZAP Medium or higher blocks prod; bundler-audit, Dependabot and checkov in every applicable repo; actions SHA-pinned."
+    evidence:
+      - label: "v0.5.29, ZAP gate PASS, Low 0"
+        url: https://github.com/greeterhq/greeter-http/actions/runs/48375585273
+  - id: process
+    area: Process
+    check: "Every change has a spec, test: red, feat and spec: archive history."
+    evidence:
+      - text: "see the release note below"
+  - id: readme
+    area: README
+    check: "The organisation profile's roadmap rows are done, with links to the docs site."
+    evidence:
+      - text: "pending"
