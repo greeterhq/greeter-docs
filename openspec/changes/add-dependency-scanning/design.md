@@ -65,6 +65,8 @@ Copy greeter-acceptance's script unchanged apart from its header comment, which 
 
 The new `actions/checkout`, `ruby/setup-ruby` and `actions/setup-go` lines in `security` are written by tag (`@v7`, `@v1`, `@v6`, matching the majors already pinned in `build`). The owner then runs pinact over `.github/workflows/`. No SHA or tag comment is written by hand, in workflows, specs or fixtures; the fixtures reuse greeter-acceptance's values.
 
+Result: pinact pinned `ruby/setup-ruby` at v1.349.0 (`d04e0ade5751d863a3a446549819cebffb0a6973`) in `security`, while `build` stays at v1.343.0 (`be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18`). Both satisfy the pin check. They are left as they are; Dependabot's weekly grouped `github-actions` update will align them.
+
 Until the owner runs pinact, two examples are red: the new "Workflows in this repo pin every action" and the existing "pins every action to a full commit SHA". Both go green after task 5.1.
 
 ### D6. Dependabot

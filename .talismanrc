@@ -208,7 +208,7 @@ fileignoreconfig:
 - filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
   checksum: dd13c5498b7a370b8d527783ea49234aec0e16ee0a9ac0c78faf28d2daad40f9
 - filename: openspec/changes/add-dependency-scanning/design.md
-  checksum: 9d492e0b0d9a2ea6cafb8c354a3beeb113d6f763f182c9b8347159a230b1df9c
+  checksum: 6ac90f5bed32ce0ed6d98c3b06f0c9d2f85271ea265fe5c94733b796ebce0a0e
 - filename: spec/bin/check_action_pins_spec.rb
   checksum: 49489c6f3e91e43e5e8e1d456e146aa112290e6d59a3fa12dc5cf5ec907ac0a5
 - filename: spec/fixtures/action_pins/sha_without_comment.yml
@@ -222,5 +222,5 @@ fileignoreconfig:
 - filename: spec/workflows/security_ci_spec.rb
   checksum: c96dde9693a04251d2acdf1f886a1d32aa4040ebb220ac2ccce0f313e742acae
 - filename: openspec/changes/add-dependency-scanning/tasks.md
-  checksum: e8bab22a7da6b518342ea3aed9e686612d39aa603e5eecb05a7ff7e8e7576b4f
+  checksum: 5bcb86899420486c4305d59d11fa06d09f7f8cd1582e9a33c7218dd97e3c82a7
 version: ""
