@@ -31,9 +31,9 @@ Each new spec is a new file under `spec/` (no existing spec or fixture is edited
 
 ## 5. Verify and docs
 
-- [ ] 5.1 `bin/fetch-sources` (needs `GH_TOKEN`), then `bundle exec rspec --format progress --format RepoTraceFormatter`, then `bin/build-docs`.
-- [ ] 5.2 Check `_site/wave-1-review.html` has 37 release note rows (core 3, cli 6, http 15, acceptance 9, docs 4) and 11 exit criteria rows.
-- [ ] 5.3 `lychee --offline --no-progress _site`.
+- [x] 5.1 `bin/fetch-sources` (needs `GH_TOKEN`), then `bundle exec rspec --format progress --format RepoTraceFormatter`, then `bin/build-docs`.
+- [x] 5.2 Check `_site/wave-1-review.html` has 37 release note rows (core 3, cli 6, http 15, acceptance 9, docs 4) and 11 exit criteria rows.
+- [x] 5.3 `lychee --offline --no-progress _site`.
 - [x] 5.4 `bundle exec rubocop`.
 - [x] 5.5 Add a line for the page to `README.md` if it lists the pages.
 - [x] 5.6 `openspec validate add-wave-1-review --strict --no-interactive`.
