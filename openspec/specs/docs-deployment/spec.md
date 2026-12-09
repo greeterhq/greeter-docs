@@ -66,18 +66,18 @@ greeter-docs SHALL use the RSpec formatter and trace document copied from greete
 - **THEN** the expected scenarios are `Kept`'s scenarios from the delta and `New`'s scenario, and none of `Dropped`'s
 
 ### Requirement: The deploy job publishes to GitHub Pages except for pull requests
-The `deploy` job SHALL need `build`, run only when
+The `deploy` job SHALL need `build` and `security`, run only when
 `github.event_name != 'pull_request'`, use environment `github-pages` with its
 URL from the deploy step, have `permissions` exactly `pages: write` and
 `id-token: write`, and run `actions/deploy-pages`.
 
 #### Scenario: Deploy job is declared
 - **WHEN** `.github/workflows/docs.yml` is parsed
-- **THEN** `deploy` has `needs: build`, `if: github.event_name != 'pull_request'`, `environment.name: github-pages`, `permissions` exactly `{pages: write, id-token: write}`, and a step using `actions/deploy-pages`
+- **THEN** `deploy` has `needs: [build, security]`, `if: github.event_name != 'pull_request'`, `environment.name: github-pages`, `permissions` exactly `{pages: write, id-token: write}`, and a step using `actions/deploy-pages`
 
 #### Scenario: A pull request with an uncovered requirement fails before merge
 - **WHEN** the workflow is parsed and a pull request run's `bin/build-docs` exits non-zero
-- **THEN** the `build` job fails and `deploy` does not run, because it needs `build` and is skipped for `pull_request`
+- **THEN** the `build` job fails and `deploy` does not run, because it needs `build` and `security` and is skipped for `pull_request`
 
 ### Requirement: Sources are fetched as shallow main clones and latest main traces
 For each of greeter-core, greeter-cli, greeter-http and greeter-acceptance,

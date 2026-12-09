@@ -138,6 +138,7 @@ No finding blocks the change.
 - [The first Dependabot build fails if Actions variables are unreadable] → Task 6.7 confirms the first Dependabot pull request's `build` job passes. If it fails, stop and report; do not change the fetch code in this change.
 - [The pin examples stay red between implementation and the owner's pinact run] → Expected (D5). Task 5.2 checks they are green after it.
 - [Dependabot opens a burst of PRs on its first weekly run] → Minor and patch updates are grouped, so each ecosystem opens at most one grouped PR plus any major bumps.
+- [Pull request runs are cancelled by the workflow-level `pages` concurrency group] → Observed after merge. The `docs` runs for Dependabot PRs #7 and #9 were cancelled by the workflow-level `concurrency: {group: pages}` group and were re-run. Moving `concurrency` from the workflow to the `deploy` job is a later change.
 - ["Security Test" is not a required check] → Rulesets are outside this change; the owner decides.
 
 ## Migration Plan
