@@ -2,13 +2,13 @@
 
 Each new spec is a new file under `spec/` (no existing spec or fixture is edited), tagged `requirement:` and `scenario:` with the slugs of `specs/wave-1-review/spec.md`. Show each red for the right reason (NameError or expectation failure).
 
-- [ ] 1.1 Add fixtures under `spec/fixtures/archives/` and `spec/fixtures/wave-1/` as listed in design "Fixtures"; record the greeter-docs commit in a README line inside the fixture folder.
-- [ ] 1.2 Domain spec `spec/domain/release_note_spec.rb`: scenarios of requirements "one row per archived change", "first paragraph of the Why section" and "none" (7 examples), in-memory only.
-- [ ] 1.3 Adapter spec `spec/adapters/file_archive_source_spec.rb`: scenarios of "read from each repo's archive folder" and "unreadable archive fails" (4 examples).
-- [ ] 1.4 Adapter spec `spec/adapters/file_evidence_source_spec.rb`: the three "Evidence is read" scenarios.
-- [ ] 1.5 Build spec `spec/wave_1_build_spec.rb`: "A malformed folder name is skipped, named and does not fail the build" (source and build output together).
-- [ ] 1.6 Publisher snapshot spec `spec/adapters/wave_1_page_spec.rb`: the table, link `rel`, release note, nav, CSP and escaping scenarios (6 examples).
-- [ ] 1.7 Run `bundle exec rspec`; confirm every new example is red and `coverage_of_self_spec` reports the new pairs as missing.
+- [x] 1.1 Add the fixture tree under `spec/fixtures/archives/` (README.txt records the greeter-docs commit) and `spec/support/wave_1_expectations.rb`. Evidence-file variants are written to temp dirs by the specs, so there is no `spec/fixtures/wave-1/`.
+- [x] 1.2 Domain spec `spec/domain/release_note_spec.rb`: scenarios of requirements "one row per archived change", "first paragraph of the Why section" and "none" (5 examples), in-memory only.
+- [x] 1.3 Adapter spec `spec/adapters/file_archive_source_spec.rb`: scenarios of "read from each repo's archive folder" and "unreadable archive fails" (4 examples).
+- [x] 1.4 Adapter spec `spec/adapters/file_evidence_source_spec.rb`: the three "Evidence is read" scenarios.
+- [x] 1.5 Build spec `spec/wave_1_build_spec.rb`: "A malformed folder name is skipped, named and does not fail the build" (source and build output together).
+- [x] 1.6 Publisher snapshot spec `spec/adapters/wave_1_page_spec.rb`: the table, link `rel`, release note, nav, CSP and escaping scenarios (6 examples).
+- [x] 1.7 Run `bundle exec rspec`; confirm every new example is red for the right reason and `coverage_of_self_spec` passes (all 19 pairs tagged once).
 
 ## 2. Domain
 
