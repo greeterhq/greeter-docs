@@ -203,4 +203,12 @@ fileignoreconfig:
   checksum: 46d7b5e62436315cfbafc7ec323074bc66a0ee6d46a9adecb329691a3c4f6e60
 - filename: lib/greeter_docs/adapters/pact_broker_contract_source.rb
   checksum: 181b447393017becfb16c2de196fb3985123ad84004d3fd445fb898a5d8ab6f7
+- filename: openspec/changes/add-dependency-scanning/proposal.md
+  checksum: 3b4d1f9f2b5b4f2cd32f7fe1d76906658603f36cf34c7f4cfaf564201a1c0440
+- filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
+  checksum: dd13c5498b7a370b8d527783ea49234aec0e16ee0a9ac0c78faf28d2daad40f9
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 0d7d47fa54dcc0bd53badb1a122b2cdb64ab0c2a7b0f98dff973958e0c4e1576
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: 9d492e0b0d9a2ea6cafb8c354a3beeb113d6f763f182c9b8347159a230b1df9c
 version: ""
