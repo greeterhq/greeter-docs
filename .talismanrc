@@ -1,4 +1,12 @@
 fileignoreconfig:
+- filename: openspec/changes/fix-docs-workflow-concurrency/tasks.md
+  checksum: 0cc9a8a2c38b928848d81894dfd0ea8238bcf320042105de7ce1d30144ad0d7f
+- filename: openspec/changes/fix-docs-workflow-concurrency/specs/dependency-scanning/spec.md
+  checksum: 2763d273c3d4ecabfd90d312818516d3cf91152c5ab43a7abbba9881b2948069
+- filename: openspec/changes/fix-docs-workflow-concurrency/proposal.md
+  checksum: d2ba7f18cd552247c7181c16fc4b31a2331f746d19edebcde3a61f6c9960d0c2
+- filename: openspec/changes/fix-docs-workflow-concurrency/design.md
+  checksum: e90278729bedb642fb8fffa4ef940fa2d14c01e1ab959c82ff93fa8c58eb35f5
 - filename: lib/greeter_docs/adapters/file_evidence_source.rb
   checksum: 764a34f770ad4a909024ce1561fd6ec84d96d67bd38659e93b045f70a73730bf
 - filename: lib/greeter_docs/adapters/file_archive_source.rb
