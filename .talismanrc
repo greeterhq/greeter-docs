@@ -1,6 +1,6 @@
 fileignoreconfig:
 - filename: openspec/changes/fix-docs-workflow-concurrency/tasks.md
-  checksum: 50e5e291129041e64144b5d9eeeb1d27d4bc169f3cf7aa5e6702739c2e7ca94d
+  checksum: b915cd45a1e356615dd07f5b4ab66d97800b3b9ebfd563f9fd02ea2dddbb4625
 - filename: openspec/changes/fix-docs-workflow-concurrency/specs/dependency-scanning/spec.md
   checksum: 2763d273c3d4ecabfd90d312818516d3cf91152c5ab43a7abbba9881b2948069
 - filename: openspec/changes/fix-docs-workflow-concurrency/proposal.md
@@ -14,7 +14,7 @@ fileignoreconfig:
 - filename: docs/wave-1-evidence.yaml
   checksum: f4714cf57496a802076bb5d437875ab762b6f05586454bd3068d8e23a6829822
 - filename: .github/workflows/docs.yml
-  checksum: 0f794b07847ab369f56af0b1e9b7663287f795fdf2796e1cc1e2ef3ea7ca5e7d
+  checksum: 2abb5089941f9c4e439e40627565ddb024e27ef3cc29229b5c5845c38f950115
 - filename: .kiro/prompts/opsx-continue.prompt.md
   checksum: 03d78f426339816665b61795b4f784195f0d51b80c5a2f5d81a9aa614515ff5f
 - filename: .kiro/prompts/opsx-apply.prompt.md
