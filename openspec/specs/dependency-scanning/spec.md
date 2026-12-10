@@ -17,7 +17,7 @@ A job named "Security Test" in `.github/workflows/docs.yml` SHALL run `bundle ex
 - **THEN** `Gemfile.lock` is tracked and lists `bundler-audit` under `DEPENDENCIES`, `.bundler-audit.yml` is not tracked, `docs.yml` runs on push, pull_request and schedule, and the job with key `security` is named "Security Test", has `permissions` exactly `{contents: read}`, has no `needs`, mentions no `secrets.`, and has a checkout step with `persist-credentials: false`, a setup-ruby step with `bundler-cache: true`, and a step running `bundle exec bundle-audit check --update`; no `run:` in it contains `--ignore`, `bundle update` or `bundle lock`, it sets no `continue-on-error` on itself or any step, it has no `if:`, and no `run:` step contains a `${{` expression
 
 ### Requirement: Every action is pinned to a commit SHA
-Every `uses:` in `.github/workflows/*.yml` SHALL reference a full 40-character commit SHA followed by the exact tag `vX.Y.Z` in a comment, and the Security Test job SHALL fail when one does not. No action is exempt: a major tag `vN` in the comment is not accepted. Each problem SHALL be reported with its file, line, action and reason.
+Every `uses:` in `.github/workflows/*.yml` SHALL reference a full 40-character commit SHA followed by the exact tag `vX.Y.Z` in a comment, and the Security Test job SHALL fail when one does not. No action is exempt: a major tag `vN` in the comment is not accepted. Each problem SHALL be reported with its file, line, action and reason. All `ruby/setup-ruby` steps in `docs.yml` SHALL use one identical pin.
 
 #### Scenario: Tag-only action fails the pin check
 - **WHEN** the pin check runs on a fixture workflow with `uses: actions/checkout@v5`
@@ -38,6 +38,10 @@ Every `uses:` in `.github/workflows/*.yml` SHALL reference a full 40-character c
 #### Scenario: Security Test job runs the pin check and pinact
 - **WHEN** `.github/workflows/docs.yml` is parsed
 - **THEN** the `security` job runs `bin/check-action-pins .github/workflows/*.yml`, then uses `actions/setup-go` with `go-version: stable`, then runs `go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2`, then appends `$(go env GOPATH)/bin` to `$GITHUB_PATH`, then runs `pinact run --fix=false --no-api`, in that order
+
+#### Scenario: Every setup-ruby step uses the same pin
+- **WHEN** `.github/workflows/docs.yml` is parsed and read as text
+- **THEN** every step using `ruby/setup-ruby`, in every job, has `uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0`, there are at least two such steps, and all their pins are identical
 
 ### Requirement: Dependabot opens update PRs for bundler and GitHub Actions
 `.github/dependabot.yml` SHALL configure the `bundler` and `github-actions` ecosystems so Dependabot opens update pull requests for both, weekly, with minor and patch updates grouped and the label `dependencies`.
