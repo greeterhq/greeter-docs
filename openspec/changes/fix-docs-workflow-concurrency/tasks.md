@@ -17,7 +17,7 @@
 
 - [x] 3.1 Run `bundle exec rspec` and `bundle exec rubocop` and verify both pass, including the trace check that every scenario in the main specs with this change applied has exactly one tagged example.
 - [x] 3.2 Run `openspec validate fix-docs-workflow-concurrency --strict` and verify it passes.
-- [ ] 3.3 Run `bin/build-docs` and `lychee --offline --no-progress _site`, and verify both exit zero. `bin/fetch-sources` needs the GitHub App token, so it is not required locally.
+- [x] 3.3 Run `bin/build-docs` and `lychee --offline --no-progress _site`, and verify both exit zero. `bin/fetch-sources` needs the GitHub App token, so it is not required locally.
 
 ## Workflow follow-up
 
