@@ -22,12 +22,13 @@ RSpec.describe '.github/workflows/docs.yml' do
 
   context 'with triggers', requirement: 'the-docs-workflow-runs-on-main-refresh-schedule-request-and-pull-request',
                            scenario: 'triggers-and-concurrency-are-declared' do
-    it 'runs on push to main, docs-refresh, the daily schedule, manual runs and pull requests, in group pages' do
+    it 'runs on push to main, docs-refresh, the daily schedule, manual runs and pull requests, with no ' \
+       'workflow-level concurrency' do
       expect(triggers.dig('push', 'branches')).to eq(['main'])
       expect(triggers.dig('repository_dispatch', 'types')).to eq(['docs-refresh'])
       expect(triggers['schedule']).to eq([{ 'cron' => '23 5 * * *' }])
       expect(triggers).to include('workflow_dispatch', 'pull_request')
-      expect(workflow['concurrency']).to eq('group' => 'pages', 'cancel-in-progress' => false)
+      expect(workflow).not_to have_key('concurrency')
     end
   end
 
@@ -128,6 +129,33 @@ RSpec.describe '.github/workflows/docs.yml' do
         expect(deploy['needs']).to eq(%w[build security])
         expect(deploy['if']).to include("github.event_name != 'pull_request'")
       end
+    end
+  end
+
+  context 'with deploy concurrency',
+          requirement: 'the-deploy-job-publishes-to-github-pages-except-for-pull-requests',
+          scenario: 'a-dispatch-run-does-not-cancel-a-pending-pull-request-run' do
+    it 'serialises only the deploy job in group pages, which pull requests never reach' do
+      expect(triggers).to include('repository_dispatch', 'pull_request')
+      expect(workflow).not_to have_key('concurrency')
+      expect(workflow.fetch('jobs').except('deploy').values).to all(satisfy { |job| !job.key?('concurrency') })
+      expect(deploy['concurrency']).to eq('group' => 'pages', 'cancel-in-progress' => false)
+      expect(deploy['if']).to eq("github.event_name != 'pull_request'")
+    end
+  end
+
+  context 'with setup-ruby pins', requirement: 'every-action-is-pinned-to-a-commit-sha',
+                                  scenario: 'every-setup-ruby-step-uses-the-same-pin' do
+    it 'pins every ruby/setup-ruby step to the v1.349.0 commit with the same line' do
+      pin = 'uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0'
+      lines = text.lines.map(&:strip).grep(%r{\Auses: ruby/setup-ruby@})
+      step_count = workflow.fetch('jobs').values.sum do |job|
+        job.fetch('steps').count { |step| step['uses'].to_s.start_with?('ruby/setup-ruby@') }
+      end
+
+      expect(step_count).to be >= 2
+      expect(lines.size).to eq(step_count)
+      expect(lines).to all(eq(pin))
     end
   end
 
