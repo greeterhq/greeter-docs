@@ -1,6 +1,6 @@
 fileignoreconfig:
 - filename: openspec/changes/fix-docs-workflow-concurrency/tasks.md
-  checksum: 0cc9a8a2c38b928848d81894dfd0ea8238bcf320042105de7ce1d30144ad0d7f
+  checksum: 50e5e291129041e64144b5d9eeeb1d27d4bc169f3cf7aa5e6702739c2e7ca94d
 - filename: openspec/changes/fix-docs-workflow-concurrency/specs/dependency-scanning/spec.md
   checksum: 2763d273c3d4ecabfd90d312818516d3cf91152c5ab43a7abbba9881b2948069
 - filename: openspec/changes/fix-docs-workflow-concurrency/proposal.md
