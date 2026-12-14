@@ -1,4 +1,12 @@
 fileignoreconfig:
+- filename: openspec/changes/add-infra-modules-page/tasks.md
+  checksum: f7c770e746ea8a722ccc329a62b3093967e41f697ca737d108f5942db961c16f
+- filename: openspec/changes/add-infra-modules-page/specs/docs-deployment/spec.md
+  checksum: a9cb972d88ef23850e825861ef31afac0ce165c280482ce3ff15a41d4755edce
+- filename: openspec/changes/add-infra-modules-page/specs/docs-sources/spec.md
+  checksum: 38902cc60a17b5f769c993e2c5a928e39b7286e8cc5f2eb5ef3028fdb47c395d
+- filename: openspec/changes/add-infra-modules-page/proposal.md
+  checksum: 9f11651e9e752be36fbb4f817b1610fad4205ebed82fbd9174cc4064f6e7e398
 - filename: openspec/changes/fix-docs-workflow-concurrency/tasks.md
   checksum: b915cd45a1e356615dd07f5b4ab66d97800b3b9ebfd563f9fd02ea2dddbb4625
 - filename: openspec/changes/fix-docs-workflow-concurrency/specs/dependency-scanning/spec.md
