@@ -156,7 +156,7 @@ fileignoreconfig:
 - filename: openspec/specs/docs-site/spec.md
   checksum: faa4873677d44d5e118111552f82d630e85e13761ef73f5662bcaa1fdb61a591
 - filename: openspec/specs/docs-sources/spec.md
-  checksum: b64892b6d610d80391b047c9fb91ee5b95c047f5431ea76495083372e144d941
+  checksum: 8fefd7a8a7f62b109011c43629a0b31d1c816c7f0ac69e28dfca68a39bd2f233
 - filename: openspec/specs/docs-deployment/spec.md
   checksum: 04400b7d3219211bf9551a04e608a417219ff71d44db028d0088f21f18173b73
 - filename: spec/adapters/artifact_trace_source_spec.rb
