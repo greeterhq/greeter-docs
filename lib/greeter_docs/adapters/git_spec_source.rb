@@ -30,7 +30,9 @@ module GreeterDocs
         specs_root = File.join(root, 'openspec', 'specs')
         requirements = Dir.glob(File.join(specs_root, '**', 'spec.md')).flat_map do |path|
           capability = File.dirname(path).delete_prefix("#{specs_root}/")
-          parse(File.read(path), capability, path.delete_prefix("#{root}/"))
+          spec_path = path.delete_prefix("#{root}/")
+          Limits.inside!(path, root, "#{name}/#{LogSafe.value(spec_path)}")
+          parse(File.read(path), capability, spec_path)
         end
         Domain::Repo.new(name: name, requirements: requirements, requirement_tags: tags(name, root))
       end

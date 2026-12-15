@@ -1,0 +1,11 @@
+<h1>Infrastructure modules</h1>
+<p>The reusable Terraform modules of greeter-infra-modules, each with the generated documentation from its README.</p>
+<%- if modules.empty? -%>
+<p>No modules were read.</p>
+<%- end -%>
+<%- modules.each do |(name, body)| -%>
+<section>
+<h2><%= h(name) %></h2>
+<%= body %>
+</section>
+<%- end -%>

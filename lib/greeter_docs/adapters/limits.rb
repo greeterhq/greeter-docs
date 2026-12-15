@@ -18,6 +18,19 @@ module GreeterDocs
         File.binread(path)
       end
 
+      # Raises SourceError naming label unless path, with every symlink
+      # resolved, is root or lies inside it (add-infra-modules-page design S1).
+      # The resolved target is never put in the message.
+      def inside!(path, root, label)
+        real = File.realpath(path)
+        base = File.realpath(root)
+        return path if real == base || real.start_with?("#{base}/")
+
+        raise SourceError, "#{label}: links outside the clone"
+      rescue Errno::ENOENT, Errno::ELOOP
+        raise SourceError, "#{label}: not found"
+      end
+
       # Plain YAML data only: no aliases, tags or object loading.
       def yaml(text, label)
         YAML.safe_load(text, permitted_classes: [], permitted_symbols: [], aliases: false)

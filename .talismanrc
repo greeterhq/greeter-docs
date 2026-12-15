@@ -28,7 +28,7 @@ fileignoreconfig:
 - filename: spec/fixtures/repos/greeter-infra-modules/FIXTURE.md
   checksum: 4beb80078f9815653298c13a613ac1ea732a6f6b15f00364dd2eea888cb8f347
 - filename: openspec/changes/add-infra-modules-page/tasks.md
-  checksum: f7c770e746ea8a722ccc329a62b3093967e41f697ca737d108f5942db961c16f
+  checksum: 3f5d8d08ebb81b3d00124409e365289b5bb2aadfd9d22b293129dab175a88bac
 - filename: openspec/changes/add-infra-modules-page/specs/docs-deployment/spec.md
   checksum: a9cb972d88ef23850e825861ef31afac0ce165c280482ce3ff15a41d4755edce
 - filename: openspec/changes/add-infra-modules-page/specs/docs-sources/spec.md

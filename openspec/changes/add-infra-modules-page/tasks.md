@@ -13,20 +13,20 @@
 
 ## 2. Implementation
 
-- [ ] 2.1 Add `greeter-infra-modules` to the producer repo list in `lib/greeter_docs/fetch_sources.rb`. Verify the fetch examples from 1.4 pass.
-- [ ] 2.2 Read the fifth clone and trace through the existing spec and trace sources, and show it on the index and repo pages. Verify the coverage examples from 1.3 pass.
-- [ ] 2.3 Add the module README source (port and file adapter) with marker extraction and the named build errors. Verify the missing-marker examples pass.
-- [ ] 2.4 Add the Infrastructure modules page and navigation link to the publisher. Verify the listing, navigation and escaping examples pass.
-- [ ] 2.5 Add `greeter-infra-modules` to the token step's `repositories` in `.github/workflows/docs.yml`, changing nothing else in the workflow. Verify the workflow examples pass.
-- [ ] 2.6 Render Markdown pipe tables in module sections as HTML tables with escaped `th` and `td` cells, and drop raw `<a name="..."></a>` anchors. Verify the pipe-table example from 1.8 passes and the escaping examples still pass.
+- [x] 2.1 Add `greeter-infra-modules` to the producer repo list in `lib/greeter_docs/fetch_sources.rb`. Verify the fetch examples from 1.4 pass.
+- [x] 2.2 Read the fifth clone and trace through the existing spec and trace sources, and show it on the index and repo pages. Verify the coverage examples from 1.3 pass.
+- [x] 2.3 Add the module README source (port and file adapter) with marker extraction and the named build errors. Verify the missing-marker examples pass.
+- [x] 2.4 Add the Infrastructure modules page and navigation link to the publisher. Verify the listing, navigation and escaping examples pass.
+- [x] 2.5 Add `greeter-infra-modules` to the token step's `repositories` in `.github/workflows/docs.yml`, changing nothing else in the workflow. Verify the workflow examples pass.
+- [x] 2.6 Render Markdown pipe tables in module sections as HTML tables with escaped `th` and `td` cells, and drop raw `<a name="..."></a>` anchors. Verify the pipe-table example from 1.8 passes and the escaping examples still pass.
 
 ## 3. Security
 
-- [ ] 3.1 Confirm the token step still has only `permission-contents: read` and `permission-actions: read`, and that no secret, variable or App setting file was touched (design S5). Verify with the workflow example and `git diff --stat`.
-- [ ] 3.2 Resolve the real path of every module directory, module `README.md` and `spec.md` read from a clone, and fail naming the repo and relative path (not the target) when it leaves the clone (design S1). Verify the symlink examples from 1.6 pass.
-- [ ] 3.3 Escape module names in headings and anchor ids, pass every new error message through `LogSafe.line`, and render README text only through the existing Markdown renderer (design S2, S3). Verify the module-name and link-scheme examples from 1.6 pass and no output echoes README content or `GH_TOKEN`.
-- [ ] 3.4 Render README links that are not `http` or `https` as plain text on the Infrastructure modules page (design S4). Verify the relative-link example from 1.6 passes and `lychee --offline _site` reports no error.
-- [ ] 3.5 Confirm `docs.yml` still has no `client_payload` and no payload-based `if:` (design S6). Verify with the dispatch examples.
+- [x] 3.1 Confirm the token step still has only `permission-contents: read` and `permission-actions: read`, and that no secret, variable or App setting file was touched (design S5). Verify with the workflow example and `git diff --stat`.
+- [x] 3.2 Resolve the real path of every module directory, module `README.md` and `spec.md` read from a clone, and fail naming the repo and relative path (not the target) when it leaves the clone (design S1). Verify the symlink examples from 1.6 pass.
+- [x] 3.3 Escape module names in headings and anchor ids, pass every new error message through `LogSafe.line`, and render README text only through the existing Markdown renderer (design S2, S3). Verify the module-name and link-scheme examples from 1.6 pass and no output echoes README content or `GH_TOKEN`.
+- [x] 3.4 Render README links that are not `http` or `https` as plain text on the Infrastructure modules page (design S4). Verify the relative-link example from 1.6 passes and `lychee --offline _site` reports no error.
+- [x] 3.5 Confirm `docs.yml` still has no `client_payload` and no payload-based `if:` (design S6). Verify with the dispatch examples.
 
 ## 4. Verification
 

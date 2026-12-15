@@ -17,8 +17,11 @@ commit, = Open3.capture2('git', '-C', http_dir, 'rev-parse', 'HEAD', err: File::
 commit = commit.to_s.strip
 commit = nil unless commit.match?(/\A[0-9a-f]{40}\z/)
 
-# Every repo's archived changes: the producers' shallow clones and this checkout.
-archive_roots = GreeterDocs::FetchSources::PRODUCERS.to_h { |name| [name, File.join(repos_dir, name)] }
+# Matches the repos named by the wave-1-review spec's archive requirement.
+WAVE_1_ARCHIVE_REPOS = %w[greeter-core greeter-cli greeter-http greeter-acceptance].freeze
+
+# The Wave 1 repos' archived changes: their shallow clones and this checkout.
+archive_roots = WAVE_1_ARCHIVE_REPOS.to_h { |name| [name, File.join(repos_dir, name)] }
 archive_roots['greeter-docs'] = root
 
 outcome = GreeterDocs::Build.new(
@@ -35,6 +38,8 @@ outcome = GreeterDocs::Build.new(
   slo_source: adapters::FileSloSource.new(workspace_root: root),
   archive_source: adapters::FileArchiveSource.new(roots: archive_roots),
   evidence_source: adapters::FileEvidenceSource.new(workspace_root: root),
+  module_docs_source: adapters::FileModuleDocsSource.new(repo: 'greeter-infra-modules',
+                                                         root: File.join(repos_dir, 'greeter-infra-modules')),
   publisher: adapters::ErbHtmlPublisher.new(templates_dir: File.join(root, 'templates'),
                                             output_dir: File.join(root, '_site')),
   clock: -> { Time.now }
