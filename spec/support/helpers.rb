@@ -11,7 +11,7 @@ require 'yaml'
 module SpecHelpers
   ROOT = File.expand_path('../..', __dir__)
   FIXTURES = File.join(ROOT, 'spec', 'fixtures')
-  PRODUCERS = %w[greeter-core greeter-cli greeter-http greeter-acceptance].freeze
+  PRODUCERS = %w[greeter-core greeter-cli greeter-http greeter-acceptance greeter-infra-modules].freeze
   LEDGER_URL = 'https://raw.githubusercontent.com/greeterhq/greeter-acceptance/ledger-%s/ledger.json'
   SCRIPT = '<script>alert(1)</script>'
   ESCAPED_SCRIPT = '&lt;script&gt;alert(1)&lt;/script&gt;'

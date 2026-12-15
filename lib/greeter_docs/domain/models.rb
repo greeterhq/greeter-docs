@@ -47,14 +47,19 @@ module GreeterDocs
     EvidenceLink = Data.define(:label, :url)
     EvidenceText = Data.define(:text)
 
+    # One greeter-infra-modules module: its directory name and the raw
+    # Markdown between BEGIN_TF_DOCS and END_TF_DOCS in its README.md.
+    ModuleDoc = Data.define(:name, :docs)
+
     # traces and deployed_traces map a repo name to its Trace. deployed_traces
     # holds prod smoke traces (design D12) and defaults to none. evidence and
-    # release_note feed the Wave 1 review page and default to empty.
+    # release_note feed the Wave 1 review page and default to empty. modules
+    # feeds the Infrastructure modules page and defaults to none.
     DocsModel = Data.define(:repos, :traces, :deployed_traces, :ledgers, :api, :adrs, :diagrams, :contracts, :slos,
-                            :evidence, :release_note, :built_at) do
-      def initialize(deployed_traces: {}, evidence: [], release_note: nil, **members)
+                            :evidence, :release_note, :modules, :built_at) do
+      def initialize(deployed_traces: {}, evidence: [], release_note: nil, modules: [], **members)
         super(deployed_traces: deployed_traces, evidence: evidence,
-              release_note: release_note || ReleaseNote.new(rows: []), **members)
+              release_note: release_note || ReleaseNote.new(rows: []), modules: modules, **members)
       end
     end
   end

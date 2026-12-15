@@ -3,7 +3,7 @@
 
 # Shallow-clones the producer repos at main and downloads each one's latest
 # successful main-branch ci.yml `repo-trace` artifact into tmp/. Needs GH_TOKEN
-# with Contents: read and Actions: read on the four producer repos.
+# with Contents: read and Actions: read on the five producer repos.
 #
 # Then, only if that succeeded, fetches the Pact Broker contract matrix into
 # tmp/contracts/ (add-contract-matrix design D2). Needs PACT_BROKER_BASE_URL and,

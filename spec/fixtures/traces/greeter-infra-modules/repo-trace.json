@@ -1,0 +1,1192 @@
+{
+  "schema": "greeterhq.repo-trace.v1",
+  "repo": "greeter-infra-modules",
+  "sha": "22d4f20c3f53f831cacaaf26b21cbf2da6e91d0d",
+  "run_id": "49411273418",
+  "recorded_at": "2026-12-14T22:46:22Z",
+  "results": [
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "table-name-is-applied",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:10"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "tags-are-applied",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:104"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "outputs-expose-the-table-name-and-arn",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:119"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "invalid-table-name-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:19"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "keys-are-pk-and-sk-strings",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:29"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "billing-is-on-demand",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:51"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "ttl-defaults-to-expires-at",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:60"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "ttl-attribute-can-be-changed",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:69"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "deletion-protection-defaults-to-on",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:82"
+    },
+    {
+      "requirement": "counter-table-schema-inputs-and-outputs",
+      "scenario": "deletion-protection-can-be-turned-off",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/counter-table-schema-inputs-and-outputs.tftest.hcl:91"
+    },
+    {
+      "requirement": "point-in-time-recovery-and-encryption-are-always-on",
+      "scenario": "pitr-is-enabled",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/point-in-time-recovery-and-encryption-are-always-on.tftest.hcl:10"
+    },
+    {
+      "requirement": "point-in-time-recovery-and-encryption-are-always-on",
+      "scenario": "sse-is-enabled",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/point-in-time-recovery-and-encryption-are-always-on.tftest.hcl:19"
+    },
+    {
+      "requirement": "point-in-time-recovery-and-encryption-are-always-on",
+      "scenario": "no-input-disables-the-protections",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/dynamodb-counter/tests/point-in-time-recovery-and-encryption-are-always-on.tftest.hcl:28"
+    },
+    {
+      "requirement": "permissions-are-one-inline-policy-from-policy-json",
+      "scenario": "inline-policy-uses-policy-name-and-policy-json",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/permissions-are-one-inline-policy-from-policy-json.tftest.hcl:22"
+    },
+    {
+      "requirement": "permissions-are-one-inline-policy-from-policy-json",
+      "scenario": "invalid-policy-json-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/permissions-are-one-inline-policy-from-policy-json.tftest.hcl:53"
+    },
+    {
+      "requirement": "permissions-are-one-inline-policy-from-policy-json",
+      "scenario": "allow-statement-with-notaction-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/permissions-are-one-inline-policy-from-policy-json.tftest.hcl:63"
+    },
+    {
+      "requirement": "role-identity-and-session-settings",
+      "scenario": "session-duration-out-of-range-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-identity-and-session-settings.tftest.hcl:105"
+    },
+    {
+      "requirement": "role-identity-and-session-settings",
+      "scenario": "invalid-permissions-boundary-arn-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-identity-and-session-settings.tftest.hcl:115"
+    },
+    {
+      "requirement": "role-identity-and-session-settings",
+      "scenario": "defaults-reproduce-the-live-role",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-identity-and-session-settings.tftest.hcl:22"
+    },
+    {
+      "requirement": "role-identity-and-session-settings",
+      "scenario": "optional-inputs-are-applied",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-identity-and-session-settings.tftest.hcl:56"
+    },
+    {
+      "requirement": "role-identity-and-session-settings",
+      "scenario": "invalid-role-name-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-identity-and-session-settings.tftest.hcl:95"
+    },
+    {
+      "requirement": "role-outputs",
+      "scenario": "role-arn-is-the-role-arn",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-outputs.tftest.hcl:22"
+    },
+    {
+      "requirement": "role-outputs",
+      "scenario": "role-name-is-the-role-name",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/role-outputs.tftest.hcl:39"
+    },
+    {
+      "requirement": "subjects-are-non-empty-repo-subjects-without-wildcards",
+      "scenario": "empty-subjects-list-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/subjects-are-non-empty-repo-subjects-without-wildcards.tftest.hcl:22"
+    },
+    {
+      "requirement": "subjects-are-non-empty-repo-subjects-without-wildcards",
+      "scenario": "subject-without-the-repo-prefix-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/subjects-are-non-empty-repo-subjects-without-wildcards.tftest.hcl:32"
+    },
+    {
+      "requirement": "subjects-are-non-empty-repo-subjects-without-wildcards",
+      "scenario": "subject-with-a-wildcard-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/subjects-are-non-empty-repo-subjects-without-wildcards.tftest.hcl:42"
+    },
+    {
+      "requirement": "subjects-are-non-empty-repo-subjects-without-wildcards",
+      "scenario": "subject-with-a-policy-variable-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/subjects-are-non-empty-repo-subjects-without-wildcards.tftest.hcl:52"
+    },
+    {
+      "requirement": "subjects-are-non-empty-repo-subjects-without-wildcards",
+      "scenario": "immutable-repository-subject-is-accepted",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/subjects-are-non-empty-repo-subjects-without-wildcards.tftest.hcl:63"
+    },
+    {
+      "requirement": "trust-policy-allows-only-github-oidc-web-identity",
+      "scenario": "trust-policy-has-one-web-identity-statement",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/trust-policy-allows-only-github-oidc-web-identity.tftest.hcl:22"
+    },
+    {
+      "requirement": "trust-policy-allows-only-github-oidc-web-identity",
+      "scenario": "trust-condition-uses-stringequals-only",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/trust-policy-allows-only-github-oidc-web-identity.tftest.hcl:51"
+    },
+    {
+      "requirement": "trust-policy-allows-only-github-oidc-web-identity",
+      "scenario": "one-subject-is-rendered-as-a-string",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/trust-policy-allows-only-github-oidc-web-identity.tftest.hcl:70"
+    },
+    {
+      "requirement": "trust-policy-allows-only-github-oidc-web-identity",
+      "scenario": "several-subjects-are-rendered-as-a-list",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/trust-policy-allows-only-github-oidc-web-identity.tftest.hcl:79"
+    },
+    {
+      "requirement": "trust-policy-allows-only-github-oidc-web-identity",
+      "scenario": "invalid-oidc-provider-arn-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/github-oidc-role/tests/trust-policy-allows-only-github-oidc-web-identity.tftest.hcl:99"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "invalid-account-id-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:111"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "rotation-is-always-on",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:12"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "invalid-region-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:121"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "key-policy-has-exactly-the-three-template-statements",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:28"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "root-account-statement-grants-key-administration",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:46"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "cloudwatch-logs-statement-is-scoped-to-the-region-and-account",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:63"
+    },
+    {
+      "requirement": "key-rotation-and-key-policy",
+      "scenario": "alarms-statement-lets-cloudwatch-publish-to-an-encrypted-topic",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/kms-key/tests/key-rotation-and-key-policy.tftest.hcl:91"
+    },
+    {
+      "requirement": "encrypted-log-groups-with-validated-retention",
+      "scenario": "both-log-groups-are-encrypted-with-the-key",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/encrypted-log-groups-with-validated-retention.tftest.hcl:27"
+    },
+    {
+      "requirement": "encrypted-log-groups-with-validated-retention",
+      "scenario": "retention-defaults-to-14-days",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/encrypted-log-groups-with-validated-retention.tftest.hcl:41"
+    },
+    {
+      "requirement": "encrypted-log-groups-with-validated-retention",
+      "scenario": "retention-can-be-changed",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/encrypted-log-groups-with-validated-retention.tftest.hcl:55"
+    },
+    {
+      "requirement": "encrypted-log-groups-with-validated-retention",
+      "scenario": "unsupported-retention-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/encrypted-log-groups-with-validated-retention.tftest.hcl:73"
+    },
+    {
+      "requirement": "environment-variables-are-encrypted-with-the-given-key",
+      "scenario": "the-function-uses-the-given-key",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/environment-variables-are-encrypted-with-the-given-key.tftest.hcl:27"
+    },
+    {
+      "requirement": "environment-variables-are-encrypted-with-the-given-key",
+      "scenario": "an-invalid-key-arn-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/environment-variables-are-encrypted-with-the-given-key.tftest.hcl:36"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "invalid-table-and-managed-policy-arns-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:108"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "broad-managed-policies-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:123"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "only-lambda-can-assume-the-role",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:27"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "managed-policies-are-attached",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:45"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "data-policy-is-scoped-to-the-table-and-the-key",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:67"
+    },
+    {
+      "requirement": "execution-role-with-least-privilege-policies",
+      "scenario": "tracing-policy-allows-only-the-three-x-ray-write-actions",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/execution-role-with-least-privilege-policies.tftest.hcl:90"
+    },
+    {
+      "requirement": "function-configuration-with-active-tracing",
+      "scenario": "tracing-is-always-active",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/function-configuration-with-active-tracing.tftest.hcl:118"
+    },
+    {
+      "requirement": "function-configuration-with-active-tracing",
+      "scenario": "out-of-range-timeout-and-memory-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/function-configuration-with-active-tracing.tftest.hcl:144"
+    },
+    {
+      "requirement": "function-configuration-with-active-tracing",
+      "scenario": "defaults-match-the-template-globals",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/function-configuration-with-active-tracing.tftest.hcl:27"
+    },
+    {
+      "requirement": "function-configuration-with-active-tracing",
+      "scenario": "function-inputs-are-applied",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/function-configuration-with-active-tracing.tftest.hcl:46"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "the-default-stage-auto-deploys-with-route-throttling",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:118"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "throttling-can-be-changed",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:142"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "access-logs-use-the-template-format-by-default",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:161"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "access-log-format-with-a-body-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:184"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "access-log-format-with-a-client-supplied-value-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:194"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "malformed-route-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:205"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "the-default-route-is-post-greetings",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:27"
+    },
+    {
+      "requirement": "http-api-routes-and-default-stage",
+      "scenario": "each-route-has-a-proxy-integration-to-the-function",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/http-api-routes-and-default-stage.tftest.hcl:46"
+    },
+    {
+      "requirement": "invoke-permission-scoped-to-this-api",
+      "scenario": "a-single-route-scopes-the-permission-to-that-route",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/invoke-permission-scoped-to-this-api.tftest.hcl:27"
+    },
+    {
+      "requirement": "invoke-permission-scoped-to-this-api",
+      "scenario": "several-routes-scope-the-permission-to-the-api",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/invoke-permission-scoped-to-this-api.tftest.hcl:59"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "names-are-applied-unchanged",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/physical-names-are-inputs.tftest.hcl:27"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "empty-names-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/physical-names-are-inputs.tftest.hcl:71"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "function-and-api-tags-are-merged-over-the-common-tags",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:102"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "outputs-expose-the-function-role-api-and-log-groups",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:142"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "invalid-account-id-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:27"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "invalid-region-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:37"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "sam-marker-tags-are-reproduced",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:47"
+    },
+    {
+      "requirement": "region-account-tags-and-outputs",
+      "scenario": "marker-tags-stay-off-the-log-groups-and-the-permission",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/lambda-http-api/tests/region-account-tags-and-outputs.tftest.hcl:78"
+    },
+    {
+      "requirement": "api-alarms-notify-the-paging-topic",
+      "scenario": "both-alarms-notify-the-paging-topic-on-alarm-and-ok",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/api-alarms-notify-the-paging-topic.tftest.hcl:116"
+    },
+    {
+      "requirement": "api-alarms-notify-the-paging-topic",
+      "scenario": "the-5xx-alarm-matches-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/api-alarms-notify-the-paging-topic.tftest.hcl:29"
+    },
+    {
+      "requirement": "api-alarms-notify-the-paging-topic",
+      "scenario": "the-latency-alarm-matches-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/api-alarms-notify-the-paging-topic.tftest.hcl:63"
+    },
+    {
+      "requirement": "api-alarms-notify-the-paging-topic",
+      "scenario": "thresholds-can-be-changed",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/api-alarms-notify-the-paging-topic.tftest.hcl:97"
+    },
+    {
+      "requirement": "burn-rate-alarms-page-through-composite-alarms",
+      "scenario": "burn-inputs-change-thresholds-and-periods",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/burn-rate-alarms-page-through-composite-alarms.tftest.hcl:136"
+    },
+    {
+      "requirement": "burn-rate-alarms-page-through-composite-alarms",
+      "scenario": "window-alarms-have-no-actions",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/burn-rate-alarms-page-through-composite-alarms.tftest.hcl:159"
+    },
+    {
+      "requirement": "burn-rate-alarms-page-through-composite-alarms",
+      "scenario": "composite-alarms-combine-each-pair-and-notify-the-paging-topic",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/burn-rate-alarms-page-through-composite-alarms.tftest.hcl:179"
+    },
+    {
+      "requirement": "burn-rate-alarms-page-through-composite-alarms",
+      "scenario": "window-alarms-read-the-request-metric-of-this-stack",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/burn-rate-alarms-page-through-composite-alarms.tftest.hcl:29"
+    },
+    {
+      "requirement": "burn-rate-alarms-page-through-composite-alarms",
+      "scenario": "default-windows-and-thresholds-match-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/burn-rate-alarms-page-through-composite-alarms.tftest.hcl:95"
+    },
+    {
+      "requirement": "canary-artifacts-bucket-is-encrypted-private-and-expiring",
+      "scenario": "a-zero-day-expiry-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-artifacts-bucket-is-encrypted-private-and-expiring.tftest.hcl:102"
+    },
+    {
+      "requirement": "canary-artifacts-bucket-is-encrypted-private-and-expiring",
+      "scenario": "the-bucket-is-encrypted-with-the-given-key",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-artifacts-bucket-is-encrypted-private-and-expiring.tftest.hcl:29"
+    },
+    {
+      "requirement": "canary-artifacts-bucket-is-encrypted-private-and-expiring",
+      "scenario": "all-public-access-is-blocked",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-artifacts-bucket-is-encrypted-private-and-expiring.tftest.hcl:49"
+    },
+    {
+      "requirement": "canary-artifacts-bucket-is-encrypted-private-and-expiring",
+      "scenario": "objects-expire-after-30-days-by-default",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-artifacts-bucket-is-encrypted-private-and-expiring.tftest.hcl:71"
+    },
+    {
+      "requirement": "canary-artifacts-bucket-is-encrypted-private-and-expiring",
+      "scenario": "the-expiry-can-be-changed",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-artifacts-bucket-is-encrypted-private-and-expiring.tftest.hcl:89"
+    },
+    {
+      "requirement": "canary-role-has-least-privilege-access",
+      "scenario": "only-lambda-can-assume-the-role",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-role-has-least-privilege-access.tftest.hcl:29"
+    },
+    {
+      "requirement": "canary-role-has-least-privilege-access",
+      "scenario": "the-policy-matches-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-role-has-least-privilege-access.tftest.hcl:47"
+    },
+    {
+      "requirement": "canary-role-has-least-privilege-access",
+      "scenario": "the-plan-passes-the-iam-policy-rule",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/canary-role-has-least-privilege-access.tftest.hcl:88"
+    },
+    {
+      "requirement": "health-canary-runs-the-packaged-script-on-a-schedule",
+      "scenario": "the-base-url-comes-from-the-api-endpoint",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/health-canary-runs-the-packaged-script-on-a-schedule.tftest.hcl:104"
+    },
+    {
+      "requirement": "health-canary-runs-the-packaged-script-on-a-schedule",
+      "scenario": "the-success-alarm-treats-missing-data-as-breaching",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/health-canary-runs-the-packaged-script-on-a-schedule.tftest.hcl:113"
+    },
+    {
+      "requirement": "health-canary-runs-the-packaged-script-on-a-schedule",
+      "scenario": "canary-defaults-match-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/health-canary-runs-the-packaged-script-on-a-schedule.tftest.hcl:29"
+    },
+    {
+      "requirement": "health-canary-runs-the-packaged-script-on-a-schedule",
+      "scenario": "canary-inputs-are-applied",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/health-canary-runs-the-packaged-script-on-a-schedule.tftest.hcl:66"
+    },
+    {
+      "requirement": "health-canary-runs-the-packaged-script-on-a-schedule",
+      "scenario": "the-canary-runs-the-packaged-script",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/health-canary-runs-the-packaged-script-on-a-schedule.tftest.hcl:85"
+    },
+    {
+      "requirement": "paging-topic-is-encrypted-and-email-is-optional",
+      "scenario": "the-topic-is-encrypted-with-the-given-key",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/paging-topic-is-encrypted-and-email-is-optional.tftest.hcl:29"
+    },
+    {
+      "requirement": "paging-topic-is-encrypted-and-email-is-optional",
+      "scenario": "no-email-means-no-subscription",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/paging-topic-is-encrypted-and-email-is-optional.tftest.hcl:43"
+    },
+    {
+      "requirement": "paging-topic-is-encrypted-and-email-is-optional",
+      "scenario": "an-email-creates-one-subscription",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/paging-topic-is-encrypted-and-email-is-optional.tftest.hcl:52"
+    },
+    {
+      "requirement": "paging-topic-is-encrypted-and-email-is-optional",
+      "scenario": "the-email-address-is-sensitive",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/paging-topic-is-encrypted-and-email-is-optional.tftest.hcl:88"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "empty-names-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:107"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "a-22-character-canary-name-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:145"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "a-canary-name-with-an-uppercase-letter-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:157"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "a-canary-name-with-a-space-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:169"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "window-alarm-names-that-would-break-a-composite-rule-are-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:181"
+    },
+    {
+      "requirement": "physical-names-are-inputs",
+      "scenario": "names-are-applied-unchanged",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/physical-names-are-inputs.tftest.hcl:29"
+    },
+    {
+      "requirement": "region-account-and-stack-are-validated-and-outputs-are-exposed",
+      "scenario": "an-invalid-region-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/region-account-and-stack-are-validated-and-outputs-are-exposed.tftest.hcl:29"
+    },
+    {
+      "requirement": "region-account-and-stack-are-validated-and-outputs-are-exposed",
+      "scenario": "an-invalid-account-id-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/region-account-and-stack-are-validated-and-outputs-are-exposed.tftest.hcl:41"
+    },
+    {
+      "requirement": "region-account-and-stack-are-validated-and-outputs-are-exposed",
+      "scenario": "an-invalid-stack-name-is-rejected",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/region-account-and-stack-are-validated-and-outputs-are-exposed.tftest.hcl:53"
+    },
+    {
+      "requirement": "region-account-and-stack-are-validated-and-outputs-are-exposed",
+      "scenario": "outputs-expose-the-topic-canary-dashboard-and-alarms",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/region-account-and-stack-are-validated-and-outputs-are-exposed.tftest.hcl:65"
+    },
+    {
+      "requirement": "slo-dashboard-shows-the-four-slo-widgets",
+      "scenario": "the-dashboard-is-named-after-the-stack",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/slo-dashboard-shows-the-four-slo-widgets.tftest.hcl:29"
+    },
+    {
+      "requirement": "slo-dashboard-shows-the-four-slo-widgets",
+      "scenario": "the-dashboard-body-matches-the-template",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/slo-dashboard-shows-the-four-slo-widgets.tftest.hcl:42"
+    },
+    {
+      "requirement": "slo-dashboard-shows-the-four-slo-widgets",
+      "scenario": "error-budget-and-latency-objective-come-from-inputs",
+      "status": "passed",
+      "source": "terraform-test",
+      "location": "modules/observability/tests/slo-dashboard-shows-the-four-slo-widgets.tftest.hcl:61"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "examples-plan-without-an-aws-account",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:116"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "oidc-token-permission-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:14"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "aws-credentials-action-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:32"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "aws-secret-reference-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:46"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "infracost-token-in-the-cost-job-is-allowed",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:80"
+    },
+    {
+      "requirement": "ci-has-no-aws-access",
+      "scenario": "infracost-token-outside-the-cost-job-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-has-no-aws-access_test.rego:91"
+    },
+    {
+      "requirement": "ci-workflows-are-hardened",
+      "scenario": "broad-workflow-permissions-are-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-workflows-are-hardened_test.rego:17"
+    },
+    {
+      "requirement": "ci-workflows-are-hardened",
+      "scenario": "checkout-that-keeps-credentials-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-workflows-are-hardened_test.rego:37"
+    },
+    {
+      "requirement": "ci-workflows-are-hardened",
+      "scenario": "dependabot-covers-terraform-and-actions-weekly",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/ci-workflows-are-hardened_test.rego:78"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "cost-job-has-no-aws-access",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:113"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "cost-job-has-a-timeout",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:128"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "pull-request-target-trigger-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:138"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "expressions-in-run-scripts-are-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:150"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "cost-job-permissions-are-exact",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:71"
+    },
+    {
+      "requirement": "cost-job-has-least-privilege",
+      "scenario": "other-jobs-cannot-write-pull-requests",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-has-least-privilege_test.rego:91"
+    },
+    {
+      "requirement": "cost-job-skips-without-a-token",
+      "scenario": "empty-token-writes-a-notice-and-skips-the-diff",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-skips-without-a-token_test.rego:63"
+    },
+    {
+      "requirement": "cost-job-skips-without-a-token",
+      "scenario": "diff-step-is-gated-on-the-token-check",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-job-skips-without-a-token_test.rego:79"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "checkouts-are-skipped-on-close",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:116"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "diff-compares-base-and-head",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:134"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "diff-still-runs-when-the-pull-request-is-closed",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:158"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "only-the-greeter-http-example-is-costed",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:177"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "workflow-triggers-on-pull-request-events",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:75"
+    },
+    {
+      "requirement": "cost-workflow-comments-on-pull-requests",
+      "scenario": "base-and-head-are-checked-out-side-by-side",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/cost-workflow-comments-on-pull-requests_test.rego:94"
+    },
+    {
+      "requirement": "dynamodb-tables-have-pitr-and-sse-enabled",
+      "scenario": "table-without-pitr-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/dynamodb-tables-have-pitr-and-sse-enabled_test.rego:20"
+    },
+    {
+      "requirement": "dynamodb-tables-have-pitr-and-sse-enabled",
+      "scenario": "table-without-sse-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/dynamodb-tables-have-pitr-and-sse-enabled_test.rego:33"
+    },
+    {
+      "requirement": "dynamodb-tables-have-pitr-and-sse-enabled",
+      "scenario": "table-with-pitr-and-sse-passes",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/dynamodb-tables-have-pitr-and-sse-enabled_test.rego:46"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "allow-with-notresource-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:105"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "wildcard-action-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:23"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "resource-star-with-a-non-allowlisted-action-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:40"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "resource-star-with-only-allowlisted-actions-passes",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:49"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "inline-role-policy-is-checked",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:63"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "kms-key-policies-are-not-checked",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:83"
+    },
+    {
+      "requirement": "iam-identity-policies-have-no-wildcards",
+      "scenario": "allow-with-notaction-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/iam-identity-policies-have-no-wildcards_test.rego:96"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "token-reaches-the-action-through-api-key",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:104"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "token-in-a-job-level-env-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:120"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "token-in-any-other-place-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:137"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "bulk-secret-access-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:149"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "legacy-setup-action-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:166"
+    },
+    {
+      "requirement": "infracost-action-is-pinned-and-token-is-scoped",
+      "scenario": "action-is-pinned-by-sha-and-image-digest",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/infracost-action-is-pinned-and-token-is-scoped_test.rego:82"
+    },
+    {
+      "requirement": "modules-contain-no-account-or-region-literals",
+      "scenario": "region-name-in-a-module-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/modules-contain-no-account-or-region-literals_test.rego:18"
+    },
+    {
+      "requirement": "modules-contain-no-account-or-region-literals",
+      "scenario": "module-without-literals-passes",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/modules-contain-no-account-or-region-literals_test.rego:28"
+    },
+    {
+      "requirement": "modules-contain-no-account-or-region-literals",
+      "scenario": "tests-and-examples-are-not-checked",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/modules-contain-no-account-or-region-literals_test.rego:44"
+    },
+    {
+      "requirement": "modules-contain-no-account-or-region-literals",
+      "scenario": "account-id-in-a-module-is-denied",
+      "status": "passed",
+      "source": "conftest",
+      "location": "policy/tests/modules-contain-no-account-or-region-literals_test.rego:8"
+    },
+    {
+      "requirement": "ci-workflows-are-hardened",
+      "scenario": "unpinned-action-is-rejected",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/ci-workflows-are-hardened_test.rb:20"
+    },
+    {
+      "requirement": "ci-workflows-are-hardened",
+      "scenario": "pinned-action-is-accepted",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/ci-workflows-are-hardened_test.rb:31"
+    },
+    {
+      "requirement": "quality-gates-run-in-a-fixed-order",
+      "scenario": "steps-run-in-the-documented-order",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/quality-gates-run-in-a-fixed-order_test.rb:137"
+    },
+    {
+      "requirement": "quality-gates-run-in-a-fixed-order",
+      "scenario": "a-failing-step-is-named-and-stops-the-run",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/quality-gates-run-in-a-fixed-order_test.rb:144"
+    },
+    {
+      "requirement": "quality-gates-run-in-a-fixed-order",
+      "scenario": "terraform-steps-cover-every-module",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/quality-gates-run-in-a-fixed-order_test.rb:154"
+    },
+    {
+      "requirement": "quality-gates-run-in-a-fixed-order",
+      "scenario": "ci-runs-the-quality-gates-job",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/quality-gates-run-in-a-fixed-order_test.rb:167"
+    },
+    {
+      "requirement": "quality-gates-run-in-a-fixed-order",
+      "scenario": "ci-validates-openspec",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/quality-gates-run-in-a-fixed-order_test.rb:177"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "results-map-test-names-to-slugs",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:104"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "failed-tests-are-recorded-as-failed",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:121"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "uncovered-scenarios-are-named",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:129"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "active-changes-count-and-archived-changes-do-not",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:143"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "ci-uploads-the-trace-on-push-to-main",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:155"
+    },
+    {
+      "requirement": "test-results-are-traced-to-openspec-scenarios",
+      "scenario": "trace-has-the-v1-shape",
+      "status": "passed",
+      "source": "minitest",
+      "location": "tests/scripts/test-results-are-traced-to-openspec-scenarios_test.rb:89"
+    }
+  ]
+}

@@ -158,7 +158,34 @@ RSpec.describe 'GreeterDocs::FetchSources' do
         expect(fetch(runner)).to eq(0)
         downloads = runner.calls.select { |argv| argv.first(3) == %w[gh run download] }
         expect(downloads.map { |argv| argv[5] }).to eq(%w[greeterhq/greeter-core greeterhq/greeter-http
-                                                          greeterhq/greeter-acceptance])
+                                                          greeterhq/greeter-acceptance
+                                                          greeterhq/greeter-infra-modules])
+      end
+    end
+
+    context 'with greeter-infra-modules as a producer',
+            scenario: 'greeter-infra-modules-is-cloned-and-its-trace-downloaded' do
+      it 'clones greeter-infra-modules at main, downloads its push run trace, and leaves the other four unchanged' do
+        runner = every_repo_has_runs
+        repo = 'greeter-infra-modules'
+        others = SpecHelpers::PRODUCERS - [repo]
+
+        expect(fetch(runner)).to eq(0)
+
+        clone = ['gh', 'repo', 'clone', "greeterhq/#{repo}", "tmp/repos/#{repo}", '--', '--depth', '1',
+                 '--branch', 'main']
+        download = ['gh', 'run', 'download', (1000 + SpecHelpers::PRODUCERS.index(repo)).to_s, '-R',
+                    "greeterhq/#{repo}", '-n', 'repo-trace', '-D', "tmp/traces/#{repo}"]
+        expect(runner.calls).to include(clone, download)
+        expect(runner.calls.index(clone)).to be < runner.calls.index(download)
+        others.each do |other|
+          expect(runner.calls).to include(
+            ['gh', 'repo', 'clone', "greeterhq/#{other}", "tmp/repos/#{other}", '--', '--depth', '1',
+             '--branch', 'main'],
+            ['gh', 'run', 'download', (1000 + SpecHelpers::PRODUCERS.index(other)).to_s, '-R',
+             "greeterhq/#{other}", '-n', 'repo-trace', '-D', "tmp/traces/#{other}"]
+          )
+        end
       end
     end
 

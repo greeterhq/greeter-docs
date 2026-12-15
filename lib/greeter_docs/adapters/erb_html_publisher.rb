@@ -90,6 +90,7 @@ module GreeterDocs
         page('slo.html', 'slo', 'SLOs', **SloPage.locals(@model.slos))
         page('wave-1-review.html', 'wave_1_review', 'Wave 1 review', evidence: @model.evidence,
                                                                      release_rows: @model.release_note.rows)
+        page(*ModuleDocsPage::PAGE, **ModuleDocsPage.locals(@model.modules))
       end
 
       # Per [requirement, scenario]: failed if any result failed, passed if any

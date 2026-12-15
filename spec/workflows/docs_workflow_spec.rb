@@ -41,7 +41,7 @@ RSpec.describe '.github/workflows/docs.yml' do
 
   context 'with the app token', requirement: 'the-build-job-fetches-with-a-read-only-app-token',
                                 scenario: 'build-job-permissions-and-token-are-least-privilege' do
-    it 'mints a token scoped to the four repos with contents and actions read, used only by the fetch step' do
+    it 'mints a token scoped to the five producers with contents and actions read, used only by the fetch step' do
       token_step = step_using('actions/create-github-app-token')
       fetch_step = step_running('bin/fetch-sources')
 
@@ -51,7 +51,7 @@ RSpec.describe '.github/workflows/docs.yml' do
         'client-id' => '${{ vars.DOCS_READER_APP_CLIENT_ID }}',
         'private-key' => '${{ secrets.DOCS_READER_APP_PRIVATE_KEY }}',
         'owner' => 'greeterhq',
-        'repositories' => 'greeter-core,greeter-cli,greeter-http,greeter-acceptance',
+        'repositories' => 'greeter-core,greeter-cli,greeter-http,greeter-acceptance,greeter-infra-modules',
         'permission-contents' => 'read',
         'permission-actions' => 'read'
       )
@@ -61,6 +61,35 @@ RSpec.describe '.github/workflows/docs.yml' do
       expect(steps.reject { |step| step.equal?(fetch_step) }.flat_map { |step| step['env'].to_h.keys } &
              fetch_env_keys).to be_empty
       expect(steps.filter_map { |step| step['run'] }).to all(satisfy { |run| !run.include?('${{') })
+    end
+  end
+
+  context 'with a dispatch from greeter-infra-modules',
+          requirement: 'the-dispatch-payload-never-steers-the-build',
+          scenario: 'a-dispatch-naming-greeter-infra-modules-runs-the-full-build' do
+    it 'accepts docs-refresh with no payload condition and runs the full build, which fetches greeter-infra-modules' do
+      conditions = workflow.fetch('jobs').values.flat_map { |job| [job['if'], *job.fetch('steps').map { |s| s['if'] }] }
+                           .compact.map(&:to_s)
+
+      expect(triggers.dig('repository_dispatch', 'types')).to eq(['docs-refresh'])
+      expect(build).not_to include('if')
+      expect(conditions).to all(satisfy { |condition| !condition.match?(/client_payload|github\.event\./) })
+      expect(step_using('actions/create-github-app-token').dig('with', 'repositories').split(','))
+        .to include('greeter-infra-modules')
+      expect(GreeterDocs::FetchSources::PRODUCERS).to include('greeter-infra-modules')
+    end
+  end
+
+  context 'with the app token repositories',
+          requirement: 'the-build-job-fetches-with-a-read-only-app-token',
+          scenario: 'the-token-repositories-include-greeter-infra-modules-and-no-other-new-repo' do
+    it 'lists exactly the five producers, read-only' do
+      with = step_using('actions/create-github-app-token').fetch('with')
+
+      expect(with['repositories']).to eq('greeter-core,greeter-cli,greeter-http,greeter-acceptance,' \
+                                         'greeter-infra-modules')
+      expect(with.slice('permission-contents', 'permission-actions'))
+        .to eq('permission-contents' => 'read', 'permission-actions' => 'read')
     end
   end
 

@@ -124,7 +124,7 @@ RSpec.describe 'GreeterDocs::Adapters::ArtifactTraceSource' do
       counts = SpecHelpers::PRODUCERS.to_h { |repo| [repo, source.trace(repo).results.size] }
 
       expect(counts).to eq('greeter-core' => 52, 'greeter-cli' => 93, 'greeter-http' => 181,
-                           'greeter-acceptance' => 151)
+                           'greeter-acceptance' => 151, 'greeter-infra-modules' => 169)
     end
   end
 end

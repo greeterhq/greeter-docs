@@ -10,9 +10,10 @@ module GreeterDocs
     PORTS = %i[spec_source trace_source ledger_source api_source adr_source diagram_source contract_source
                slo_source publisher].freeze
     # Optional: the prod smoke trace source (design D12), and the archive and
-    # evidence sources of the Wave 1 review page. Without them the model has no
-    # deployed traces, no release note rows and no evidence rows.
-    OPTIONAL_PORTS = %i[deployed_trace_source archive_source evidence_source].freeze
+    # evidence sources of the Wave 1 review page, and the module README source
+    # of the Infrastructure modules page. Without them the model has no
+    # deployed traces, no release note rows, no evidence rows and no modules.
+    OPTIONAL_PORTS = %i[deployed_trace_source archive_source evidence_source module_docs_source].freeze
     ENVIRONMENTS = %w[prod stage].freeze
 
     # Takes each port listed in PORTS, any in OPTIONAL_PORTS, plus clock: (a
@@ -56,7 +57,8 @@ module GreeterDocs
       listing = optional(:archive_source, errors, &:archives)
       warnings.concat(listing.warnings) if listing
       { release_note: (Domain::ReleaseNote.build(listing) if listing),
-        evidence: optional(:evidence_source, errors, &:evidence) || [] }
+        evidence: optional(:evidence_source, errors, &:evidence) || [],
+        modules: optional(:module_docs_source, errors, &:modules) || [] }
     end
 
     def optional(name, errors, &)

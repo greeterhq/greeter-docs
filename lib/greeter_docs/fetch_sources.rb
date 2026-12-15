@@ -11,7 +11,7 @@ module GreeterDocs
   # pull request from a branch named main is never used (design S2).
   # greeter-docs itself is never fetched.
   class FetchSources
-    PRODUCERS = %w[greeter-core greeter-cli greeter-http greeter-acceptance].freeze
+    PRODUCERS = %w[greeter-core greeter-cli greeter-http greeter-acceptance greeter-infra-modules].freeze
     EVENTS = %w[push schedule].freeze
 
     # Prod smoke traces, fetched after the CI traces (design D12): the producer
