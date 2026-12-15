@@ -1,4 +1,32 @@
 fileignoreconfig:
+- filename: spec/fixtures/repos/greeter-infra-modules/modules/observability/README.md
+  checksum: 2b54e702a0ab8abbc918c352ee8ebd900d2a45abbd502a80795a98747547c081
+- filename: spec/fixtures/repos/greeter-infra-modules/modules/lambda-http-api/README.md
+  checksum: 6c4e77f312a5f17a522a2af42045ffef665692d05feb8cc65b5a0604ddfcd74e
+- filename: spec/fixtures/repos/greeter-infra-modules/modules/kms-key/README.md
+  checksum: ae7344609c517c35d36394492ffea12bb701facc8e07f0a43b79468217e2fc08
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/lambda-http-api-module/spec.md
+  checksum: 5f7d320c1501bba78be09c05d42d1a8638644b6ee26aa4bb43b2ac0c6f7e153b
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/observability-module/spec.md
+  checksum: 9d7e80bfc1bc93332bb347e10ac1a3102f26db01e103333a0b53de166eb3fc5b
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/github-oidc-role-module/spec.md
+  checksum: ea7943ec144aae773ab073c030b85960d7c9c65d14821b136c645fb5d1b26242
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/kms-key-module/spec.md
+  checksum: 59405f235310bf7974e774697e9033c326b82d619be9e014bdf5755111f1a9e1
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/dynamodb-counter-module/spec.md
+  checksum: 55a0a6ff9157fa97b05438c5bcb6bb8e8bcd3f027d7febb4607b6982bdf2b26d
+- filename: spec/fixtures/traces/greeter-infra-modules/repo-trace.json
+  checksum: 85a08b927df8c0d79eadf3d59e55dc1d864d25b733c356681a3b97ef4e1fccaa
+- filename: spec/fixtures/traces/greeter-infra-modules/FIXTURE.md
+  checksum: 4b1aadcbb26d3a775484c2ef7d47ee0087c9b63013011536bd886b5cab96f844
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/module-quality-gates/spec.md
+  checksum: 125d9d825a2d13f8b18b8f28ace8bd9105b4dff98ef9567358b27844f97802a1
+- filename: spec/infra_modules_build_spec.rb
+  checksum: a48038c4243a42ac74c789877049327d42cfc6bbda8db753d52bb5a72021ebbf
+- filename: spec/fixtures/repos/greeter-infra-modules/openspec/specs/cost-estimates/spec.md
+  checksum: 62894cb18f8391801f29fe5224f05ed73edd41510b50478b6cb181f1f48f1d70
+- filename: spec/fixtures/repos/greeter-infra-modules/FIXTURE.md
+  checksum: 4beb80078f9815653298c13a613ac1ea732a6f6b15f00364dd2eea888cb8f347
 - filename: openspec/changes/add-infra-modules-page/tasks.md
   checksum: f7c770e746ea8a722ccc329a62b3093967e41f697ca737d108f5942db961c16f
 - filename: openspec/changes/add-infra-modules-page/specs/docs-deployment/spec.md

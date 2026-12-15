@@ -21,6 +21,10 @@ The build SHALL publish a page "Infrastructure modules", linked from the site na
 - **WHEN** `modules/queue/README.md` has `BEGIN_TF_DOCS` and no `END_TF_DOCS`
 - **THEN** the build exits non-zero with a message containing `greeter-infra-modules`, `modules/queue` and `END_TF_DOCS`, and publishes nothing
 
+#### Scenario: A pipe table renders as an HTML table and anchors are dropped
+- **WHEN** a module's terraform-docs section contains a Markdown pipe table (header row, separator row, body rows) and raw `<a name="..."></a>` anchors
+- **THEN** the page renders an HTML table with `th` header cells and `td` body cells whose text is HTML-escaped, and the anchors are dropped, not shown as text
+
 #### Scenario: A script in a module's docs is escaped
 - **WHEN** a module's section contains `<script>alert(1)</script>`
 - **THEN** the page contains `&lt;script&gt;` and no `<script>alert(1)</script>`

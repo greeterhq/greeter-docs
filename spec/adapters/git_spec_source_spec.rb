@@ -93,9 +93,9 @@ RSpec.describe 'GreeterDocs::Adapters::GitSpecSource' do
   end
 
   describe 'repos and tag maps' do
-    it 'returns the four producers from their clones and greeter-docs from the workspace' do
+    it 'returns the five producers from their clones and greeter-docs from the workspace' do
       expect(source(clones, workspace).repos.map(&:name))
-        .to eq(%w[greeter-core greeter-cli greeter-http greeter-acceptance greeter-docs])
+        .to eq(%w[greeter-core greeter-cli greeter-http greeter-acceptance greeter-infra-modules greeter-docs])
     end
 
     it "reads greeter-acceptance's requirement-tags.yml as slug -> ledger key" do
@@ -107,6 +107,25 @@ RSpec.describe 'GreeterDocs::Adapters::GitSpecSource' do
 
     it 'gives repos without a tag map an empty one' do
       expect(repo_named(source(clones, workspace).repos, 'greeter-core').requirement_tags).to eq({})
+    end
+  end
+
+  # add-infra-modules-page design S1: a spec.md that is a symlink out of its
+  # clone is refused, naming the repo and the relative path but not the target.
+  describe 'symlinks out of a clone' do
+    it 'refuses a spec.md that links outside the clone' do
+      Dir.mktmpdir('greeter-docs-outside') do |outside|
+        target = write_file(File.join(outside, 'leaked.md'), "### Requirement: Leaked outside\n\n" \
+                                                             "#### Scenario: Read from outside\n")
+        link = File.join(clones, 'greeter-core', 'openspec', 'specs', 'leak', 'spec.md')
+        FileUtils.mkdir_p(File.dirname(link))
+        File.symlink(target, link)
+
+        expect { source(clones, workspace).repos }.to raise_error(GreeterDocs::SourceError) { |error|
+          expect(error.message).to include('greeter-core', 'openspec/specs/leak/spec.md')
+          expect(error.message).not_to include(outside)
+        }
+      end
     end
   end
 end
